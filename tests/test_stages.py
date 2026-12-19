@@ -11,7 +11,7 @@ import numpy as np
 import capsules
 import geometry
 from arena import Engine, Match, blank
-from melee_sim import Character, Stage
+from melee_sim import Character, EnvBatch, Stage
 import proposals
 import publish
 import roster
@@ -73,6 +73,24 @@ class StageSelection(unittest.TestCase):
     "Run make setup to test the Versus archives",
 )
 class StageRollouts(unittest.TestCase):
+    def test_birdo_egg_bounces_before_disappearing(self):
+        # In NTSC 1.02 egg 7 bounces on 1473 and lasts through 1529.
+        # Losing the collision callback's return value removes it on 1474.
+        match = Match(193847, "MUSHROOM_KINGDOM_II", (Character.MARIO, Character.FALCON), stocks=12)
+        tape = controller_inputs(match, 5600)[:1530 + 123]
+        with EnvBatch(1, length=len(tape), action_format="raw") as env:
+            env.configure_match(config=match.config())
+            env.reset_all()
+            env.raw_action_view["players"][:, 0] = tape
+            for _ in tape:
+                env.step()
+            items = env.gamestate_view["items"][:, 0]
+            frames, slots = np.nonzero(
+                (items["exists"] != 0) & (items["type"] == 236) & (items["spawn_id"] == 7)
+            )
+            np.testing.assert_array_equal(frames - 123, np.arange(1445, 1530))
+            np.testing.assert_array_equal(items["state"][frames, slots], frames - 123 >= 1473)
+
     @unittest.skipUnless(os.environ.get("TAS_CODES"), "Set TAS_CODES to exercise SLP export")
     def test_tied_stock_preview_credits_marths_ko(self):
         # NTSC 1.02 Fourside. Both players lose two stocks, but only Marth
