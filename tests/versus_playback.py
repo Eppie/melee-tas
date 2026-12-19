@@ -11,6 +11,7 @@ import numpy as np
 from arena import Match, blank
 from melee_sim import Character, Stage
 import publish
+from viewer.records import data, records
 
 
 def cases(seed, stocks):
@@ -40,6 +41,13 @@ def controller_inputs(match, frames):
     return tape
 
 
+def post_frames(path):
+    buf = data(path)
+    for code, start, end in records(buf):
+        if code == 0x38:
+            yield buf[start:end]
+
+
 def compare(match, frames, folder):
     folder.mkdir()
     raw = folder / "sim.slp"
@@ -64,6 +72,12 @@ def compare(match, frames, folder):
         # Check RNG, item timing, processed inputs and stage events before
         # combining the native-only fields with the original physical inputs.
         run("master.py", raw, recording, native)
+        # A final export must preserve even render timing and object
+        # addresses exactly. Check the bytes independently of Peppi.
+        for saved, reference in zip(post_frames(native), post_frames(generated), strict=True):
+            if saved != reference:
+                frame = int.from_bytes(reference[1:5], "big", signed=True)
+                raise ValueError(f"Native post-frame changed at frame {frame}")
     publish.check_inputs(match, tape[:last + 123], native)
     return stats
 
@@ -101,7 +115,8 @@ def main():
             print(f"{label} FAIL {type(error).__name__} {error}", flush=True)
             return None
         print(f"{label} OK {stats['frames']} frames {stats['item_updates']} item updates "
-              f"{stats['visibility_differences']} visibility differences", flush=True)
+              f"{stats['visibility_differences']} held visibility flags "
+              f"{stats['object_addresses']} native object addresses", flush=True)
         return stats
 
     selected = (m for m in cases(args.seed, args.stocks) if Stage[m.stage] in stages)
@@ -111,7 +126,8 @@ def main():
     print(f"{len(passed)}/{len(results)} passed",
           sum(s["frames"] for s in passed), "frames",
           sum(s["item_updates"] for s in passed), "item updates",
-          sum(s["visibility_differences"] for s in passed), "visibility differences")
+          sum(s["visibility_differences"] for s in passed), "held visibility flags",
+          sum(s["object_addresses"] for s in passed), "native object addresses")
     return int(len(passed) != len(results))
 
 

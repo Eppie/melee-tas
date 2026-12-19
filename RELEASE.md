@@ -44,6 +44,7 @@ stop early if a player runs out of stocks.
 | --- | --- | ---: | ---: | ---: | ---: |
 | 927401 | All 29 | 4 | 2,400 | 67,603 | 145,413 |
 | 740239 | All 29 | 8 | 4,800 | 137,135 | 296,339 |
+| 193847 | All 29 | 12 | 5,600 | 162,429 | 385,551 |
 | 267537 | 3, 9, 11, 18 | 20 | 9,600 | 38,404 | 46,484 |
 
 The [regression tests](tests/test_stages.py) also check when Kirby slides
@@ -66,22 +67,30 @@ physical port order, including followers. Dolphin counts each character's
 post updates on that port, including the countdown. The live and saved
 writers use the same data.
 
-A separate pass with `--seed 193847 --frames 5600 --stocks 12` covered
-162,429 frames on all 29 stages. Ground IDs, L-cancel results, combo counts,
-last attacks and last hitters matched Dolphin on all 335,869 fighter
-updates. Animation IDs, instance IDs, fractional action frames, velocities
-and hitlag also matched.
+The [stage check](tests/versus_playback.py) compares raw updates with
+Dolphin and then checks every byte of each finished native post-frame
+against the original recording. The raw comparison checks hit attribution,
+ground and animation IDs, L-cancel results, combo counts, fractional action
+frames, velocities, hitlag and instance IDs.
 
-Two post-frame fields need extra context.
+| Seed | Fighter updates | Held offscreen flags | Native object addresses | Native post-frame mismatches |
+| --- | ---: | ---: | ---: | ---: |
+| 927401 | 140,008 | 0 | 233 | 0 |
+| 740239 | 283,872 | 0 | 265 | 0 |
+| 193847 | 335,869 | 1 | 381 | 0 |
 
-- The offscreen flag comes from the previous render. The simulator models
-  one render per step. The comparison reports differences in that bit
-  separately and checks the rest of the flags strictly. The pass above
-  found 1,583 offscreen differences across Brinstar, Green Greens, Poké
-  Floats and Icicle Mountain.
-- The action-specific word (`misc_as`) holds a timer in hitstun. Other
-  actions can reuse it for unrelated data, including pointers. Raw exports
-  write the timer in hitstun and zero otherwise.
+The offscreen flag comes from the preceding render. The simulator uses
+the stage's camera mode and projects once per step. Dolphin can process
+two inputs between renders. On Brinstar it kept Marth's previous screen
+position for one extra frame. The check counts these one-frame delays
+and fails on other visibility differences.
+
+Slippi copies the entire action-specific word (`misc_as`) from the fighter.
+It can hold a floating-point hitstun counter, an integer, two timers or
+individual flags. The writer preserves those bits. A dynamic GameCube
+object address has no equivalent in the simulator, so raw exports use
+zero for that word. All such addresses in these runs came from Pikachu's
+or Pichu's Thunder. Native exports preserve them.
 
 ## Playback and filming
 

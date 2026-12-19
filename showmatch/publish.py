@@ -168,8 +168,21 @@ def check_inputs(match, tape, replay, *, timer_enabled=True):
     return g
 
 
+def _dynamic_object_address(post, word):
+    # ftPikachu_MotionVars.speciallw (also Pichu) holds the Thunder
+    # Item_GObj*. Egg, Kirby star and enemy capture states hold GObjs too.
+    # Limit the exception to aligned MEM1 references in those actions.
+    state = np.asarray(post.state.fill_null(0))
+    character = np.asarray(post.character.fill_null(0))
+    thunder = np.isin(character, (sim.Character.PIKACHU, sim.Character.PICHU)) & (
+        (state >= 359) & (state <= 366)
+    )
+    capture = np.isin(state, (277, 290, 291, 292, 332, 333, 334))
+    return (thunder | capture) & (word > 0x80000000) & (word < 0x81800000) & (word % 4 == 0)
+
+
 def compare_states(simulation, native):
-    """Compare recorded gameplay and count differences in render visibility."""
+    """Check gameplay, separating held renders and native object addresses."""
     a,b=[peppi_py.read_slippi(str(file)) for file in (simulation,native)]
     if not a.frames.id.equals(b.frames.id):
         raise ValueError("Native replay changed the frame clock")
@@ -177,6 +190,7 @@ def compare_states(simulation, native):
     # we stop at the first unequal column. Compare in frame order on failure.
     differences = []
     visibility_differences = 0
+    object_addresses = 0
 
     def same(left, right, label):
         if left.equals(right):
@@ -188,7 +202,7 @@ def compare_states(simulation, native):
         differences.append((sample, label))
 
     def fighter(p,q,label):
-        nonlocal visibility_differences
+        nonlocal visibility_differences, object_addresses
         for key in ("direction", "state", "character", "percent", "stocks", "jumps",
                     "shield", "hitlag", "airborne", "hurtbox_state", "ground",
                     "l_cancel", "last_attack_landed", "combo_count", "last_hit_by",
@@ -198,18 +212,31 @@ def compare_states(simulation, native):
             same(getattr(p.velocities, key), getattr(q.velocities, key), f"{label} {key}")
         for i in range(4):
             same(p.state_flags[i], q.state_flags[i], f"{label} flags {i + 1}")
-        # Slippi records the preceding render's visibility bit. The replay
-        # omits the pad queue boundaries that determine when rendering runs.
-        delta = np.asarray(p.state_flags[4].fill_null(0)) ^ np.asarray(q.state_flags[4].fill_null(0))
-        visibility_differences += int(np.count_nonzero(delta & 0x80))
-        mismatch = np.flatnonzero(delta & 0x7f)
+        # Slippi records the preceding render. A queued second input
+        # can keep the previous bit for one more frame. A sustained error
+        # or a change in the opposite direction is a camera mismatch.
+        flags = np.asarray(p.state_flags[4].fill_null(0))
+        delta = flags ^ np.asarray(q.state_flags[4].fill_null(0))
+        held = (delta & 0x80) != 0
+        delayed = np.zeros_like(held)
+        delayed[1:] = ~held[:-1] & (((flags[1:] ^ flags[:-1]) & 0x80) != 0)
+        visibility_differences += int(np.count_nonzero(held))
+        mismatch = np.flatnonzero(((delta & 0x7F) != 0) | (held & ~delayed))
         if len(mismatch):
             differences.append((int(mismatch[0]), f"{label} flags 5"))
-        # The action-specific union is a timer only during hitstun.
+
+        # Peppi represents the action word as a float. Compare its bits
+        # so signed zero, packed timers and NaN payloads remain distinct.
+        actual = np.asarray(p.misc_as.fill_null(0)).view(np.uint32)
+        expected = np.asarray(q.misc_as.fill_null(0)).view(np.uint32)
         stun = (np.asarray(p.state_flags[3].fill_null(0)) & 2) != 0
-        mismatch = np.flatnonzero(stun & (np.asarray(p.misc_as) != np.asarray(q.misc_as)))
+        address = (actual == 0) & ~stun & _dynamic_object_address(q, expected)
+        object_addresses += int(np.count_nonzero(address))
+        mismatch = np.flatnonzero((actual != expected) & ~address)
         if len(mismatch):
-            differences.append((int(mismatch[0]), f"{label} hitstun"))
+            first = int(mismatch[0])
+            field = "hitstun" if stun[first] else "misc_as"
+            differences.append((first, f"{label} {field}"))
         for axis in ("x","y"):
             same(getattr(p.position,axis),getattr(q.position,axis),f"{label} {axis}")
     followers=0
@@ -237,7 +264,7 @@ def compare_states(simulation, native):
         a.end.players!=b.end.players):
         raise ValueError("Dolphin outcome differs from simulated outcome")
     return dict(frames=len(a.frames.id),fighters=len(a.frames.ports),followers=followers,
-                visibility_differences=visibility_differences,
+                visibility_differences=visibility_differences, object_addresses=object_addresses,
                 item_updates=len(p.id.flatten()),
                 stadium_updates=len(a.frames.stadium_transformation.event.flatten()),
                 result=[int(player.placement) for player in b.end.players] if b.end.players else None)

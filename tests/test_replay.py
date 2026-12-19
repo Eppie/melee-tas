@@ -50,20 +50,62 @@ class ReplayMetadata(unittest.TestCase):
         slots["char_id"] = [1, 18]
         slots["present"] = pre["leaders"]["present"][:2] = post["leaders"]["present"][:2] = 1
         writer.write_frame(-123, 0, pre, post, slots)
+        post["leaders"]["state_flags"][0, 4] = 0x80
+        for frame in (-122, -121):
+            writer.write_frame(frame, 0, pre, post, slots)
         raw = writer.finish(slp.END_NO_CONTEST, [0, 1])
-        start = next(i for tag, i, _ in records(raw) if tag == slp.POST_FRAME)
+        start, edge, after = [i for tag, i, _ in records(raw)
+                              if tag == slp.POST_FRAME and raw[i + 5] == 0]
         with TemporaryDirectory() as tmp:
             a, b = Path(tmp) / "a.slp", Path(tmp) / "b.slp"
             a.write_bytes(raw)
             edited = bytearray(raw)
-            edited[start + 42] ^= 0x80
+            edited[edge + 42] ^= 0x80
             b.write_bytes(edited)
             self.assertEqual(publish.compare_states(a, b)["visibility_differences"], 1)
+            edited[after + 42] ^= 0x80
+            b.write_bytes(edited)
+            with self.assertRaisesRegex(ValueError, "P1 flags 5 differs at frame -121"):
+                publish.compare_states(a, b)
+            edited = bytearray(raw)
+            edited[start + 42] ^= 0x80
+            b.write_bytes(edited)
+            with self.assertRaisesRegex(ValueError, "P1 flags 5 differs at frame -123"):
+                publish.compare_states(a, b)
             for offset, label in ((42, "flags 5"), (51, "l_cancel"), (31, "combo_count")):
                 edited = bytearray(raw)
                 edited[start + offset] ^= 1
                 b.write_bytes(edited)
                 with self.assertRaisesRegex(ValueError, f"P1 {label} differs at frame -123"):
+                    publish.compare_states(a, b)
+
+    def test_action_words_preserve_bits_and_only_accept_native_object_references(self):
+        writer = slp.SlpWriter(32, [slp.PlayerSpec(16), slp.PlayerSpec(12)], gecko_list=bytes(8))
+        pre = np.zeros((), dtypes.replay_pre_frame)
+        post = np.zeros((), dtypes.replay_post_frame)
+        slots = np.zeros(2, dtypes.gamestate_player_dtype())
+        slots["char_id"] = [16, 12]
+        slots["action_id"] = [351, 364]
+        slots["present"] = pre["leaders"]["present"][:2] = post["leaders"]["present"][:2] = 1
+        for frame, word in enumerate((0x80000000, 0x7F812345, 0x80000001), -123):
+            post["leaders"]["misc_as"][0] = word
+            writer.write_frame(frame, 0, pre, post, slots)
+        raw = writer.finish(slp.END_NO_CONTEST, [0, 1])
+        starts = [i for tag, i, _ in records(raw) if tag == slp.POST_FRAME]
+        self.assertEqual([struct.unpack_from(">I", raw, i + 43)[0] for i in starts],
+                         [0x80000000, 0, 0x7F812345, 0, 0x80000001, 0])
+        with TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.slp", Path(tmp) / "b.slp"
+            a.write_bytes(raw)
+            native = bytearray(raw)
+            struct.pack_into(">I", native, starts[1] + 43, 0x8107A3C0)
+            b.write_bytes(native)
+            self.assertEqual(publish.compare_states(a, b)["object_addresses"], 1)
+            for index, wrong in ((0, 0), (2, 0x7FC12345), (1, 5), (1, 0x8107A3C1)):
+                edited = bytearray(raw)
+                struct.pack_into(">I", edited, starts[index] + 43, wrong)
+                b.write_bytes(edited)
+                with self.assertRaisesRegex(ValueError, "misc_as differs"):
                     publish.compare_states(a, b)
 
 
