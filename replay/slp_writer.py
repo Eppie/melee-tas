@@ -181,7 +181,7 @@ class SlpWriter:
     self._played_on = played_on
     self._events = bytearray()
     self._last_frame: tp.Optional[int] = None
-    self._frame_counts = [0 for _ in players]
+    self._character_usage = [{} for _ in players]
     if gecko_list is None:
       gecko_list = load_codes()
       if stadium_transformations:
@@ -244,6 +244,7 @@ class SlpWriter:
       frame: int,
       random_seed: int,
       pre_frame: np.void,
+      post_frame: np.void,
       post_slots: tp.Sequence[np.void],
       followers: tp.Optional[np.ndarray] = None,
       items: tp.Optional[np.ndarray] = None,
@@ -256,7 +257,8 @@ class SlpWriter:
       frame: Slippi frame number (-123 at match start).
       random_seed: RNG seed before this frame was processed.
       pre_frame: native SendGamePreFrame snapshots for this frame.
-      post_slots: per-player sim slot rows after this frame.
+      post_frame: SendGamePostFrame details, indexed by physical port.
+      post_slots: per-player sim slot rows after this frame in port order.
       followers: post-frame slots for active Ice Climbers followers.
       items: sim item rows for this frame (only rows with exists != 0 are used).
       stadium: live stage observation for a transforming Stadium match.
@@ -305,11 +307,9 @@ class SlpWriter:
     for i, post in enumerate(post_slots):
       if not pre_frame['leaders'][i]['present']:
         continue
-      self._events += self._post_frame(frame, i, post, follower=False)
+      self._events += self._post_frame(frame, i, post, post_frame['leaders'][i], False)
       if followers is not None and followers[i]['present']:
-        self._events += self._post_frame(frame, i, followers[i], follower=True)
-      if frame >= 0:
-        self._frame_counts[i] += 1
+        self._events += self._post_frame(frame, i, followers[i], post_frame['followers'][i], True)
 
     self._events += struct.pack('>Bii', FRAME_BOOKEND, frame, frame)
     self._last_frame = frame
@@ -324,28 +324,29 @@ class SlpWriter:
         row['physical_buttons'], row['physical_l'], row['physical_r'], row['raw_x'],
         row['percent'], row['raw_y'], row['raw_cx'], row['raw_cy'])
 
-  def _post_frame(self, frame, index, slot, follower) -> bytes:
-    facing = 1.0 if int(slot['facing']) else -1.0
-    hitstun = float(slot['hitstun'])
-    airborne = 0 if int(slot['on_ground']) else 1
-    flags = bytearray(5)
-    if hitstun > 0:
-      flags[3] |= 0x02
+  def _post_frame(self, frame, index, slot, post, follower) -> bytes:
+    if not post['present']:
+      raise ValueError(f'Missing post-frame data at frame {frame}, port {index + 1}')
     ev = struct.pack(
         '>BiBBBHfffffBBBBf5sfBHBBBffffffIHH',
         POST_FRAME, frame, index, follower,
         int(slot['char_id']), int(slot['action_id']),
-        float(slot['pos_x']), float(slot['pos_y']), facing,
+        float(slot['pos_x']), float(slot['pos_y']), 1.0 if slot['facing'] else -1.0,
         float(slot['percent']), float(slot['shield_hp']),
-        0, 0, 6, int(slot['stocks']),
-        float(slot['action_frame']), bytes(flags), hitstun,
-        airborne, 0xFFFF if airborne else 0,
-        int(slot['jumps_left']), 0, int(slot['hurtbox_state']),
+        post['last_attack_landed'], post['combo_count'], post['last_hit_by'], slot['stocks'],
+        post['state_age'], post['state_flags'].tobytes(), post['hitstun'],
+        not slot['on_ground'], post['ground_id'],
+        slot['jumps_left'], post['l_cancel'], slot['hurtbox_state'],
         float(slot['speed_air_x_self']), float(slot['speed_y_self']),
         float(slot['speed_x_attack']), float(slot['speed_y_attack']),
-        float(slot['speed_ground_x_self']), float(slot['hitlag']),
-        0xFFFFFFFF, 0, index + 1)
+        float(slot['speed_ground_x_self']), post['hitlag'],
+        post['animation_index'], post['instance_hit_by'], post['instance_id'])
     assert len(ev) == 1 + PAYLOAD_SIZES[POST_FRAME], len(ev)
+    # Dolphin counts each post update, including the countdown, transformed
+    # fighters and Nana's separate updates on Popo's port.
+    usage = self._character_usage[index]
+    character = str(int(slot['char_id']))
+    usage[character] = usage.get(character, 0) + 1
     return ev
 
   def _item_update(self, frame, item) -> bytes:
@@ -382,9 +383,9 @@ class SlpWriter:
         'players': {
             str(i): {
                 'names': {'netplay': player.display_name, 'code': ''},
-                'characters': {str(int(player.internal_character)): count},
+                'characters': self._character_usage[i],
             }
-            for i, (player, count) in enumerate(zip(self._players, self._frame_counts))
+            for i, player in enumerate(self._players)
         },
         'playedOn': self._played_on,
     }

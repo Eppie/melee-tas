@@ -53,7 +53,6 @@ def master(source, recording, out):
     header[11:15] = pack(">I", len(header) + len(payload) - 15)
     buf = header + payload + buf[events[-1][2] :]
     frames = 0
-    active_frames = [0] * 4
     for (code, i, j), (native, s, t) in zip(body(buf), body(real), strict=True):
         assert code == native and j - i == t - s
         if code == 0x37:
@@ -71,8 +70,10 @@ def master(source, recording, out):
                 buf[i : i + 10] == real[s : s + 10]
                 and buf[i + 22 : i + 26] == real[s + 22 : s + 26]
             )
-            if not buf[i + 6]:  # count only leader updates
-                active_frames[buf[i + 5]] += 1
+            # Peppi does not expose the two Slippi 3.18 instance IDs.
+            if buf[i + 81 : i + 85] != real[s + 81 : s + 85]:
+                frame = int.from_bytes(real[s + 1 : s + 5], "big", signed=True)
+                raise ValueError(f"Fighter instance IDs differ at frame {frame}")
             buf[i:j] = real[s:t]
         elif code == 0x3B:
             assert buf[i : i + 38] == real[s : s + 38]
@@ -88,20 +89,7 @@ def master(source, recording, out):
         else:
             assert buf[i:j] == real[s:t]
             frames += code == 0x3A
-    # Character usage includes the countdown just as in the native recording.
-    end = 15 + int.from_bytes(buf[11:15], "big")
-    meta = buf[end:]
-    # Both TAS runners write one character counter per player. Follow the
-    # UBJSON key length so Fox, Marth and mirror matches all work.
-    prefix = b"characters{U"
-    pos = 0
-    for port in range(meta.count(prefix)):
-        pos = meta.index(prefix, pos) + len(prefix)
-        pos += 1 + meta[pos]
-        assert meta[pos] == ord("l")
-        pos += 1
-        meta[pos : pos + 4] = pack(">i", active_frames[port])
-    Path(out).write_bytes(buf[:end] + meta)
+    Path(out).write_bytes(buf)
     print(frames, "native frames and original inputs saved to", out)
 
 

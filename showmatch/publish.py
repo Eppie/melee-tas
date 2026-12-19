@@ -46,7 +46,7 @@ def write(match, rows, out, *, timer_enabled=True, no_contest=False):
             stadium_transformations=match.stadium_transformations,
             teams=match.teams, friendly_fire=match.friendly_fire, timer_enabled=timer_enabled,
         )
-        # Pre-frame events already follow ports. Observations group allies first.
+        # Both replay hooks already follow ports. Observations group allies first.
         order = np.argsort(game.current_frame[0]["slots"]["source_player"][:n])
         if np.array_equal(order, np.arange(n)):
             order = slice(n)
@@ -75,6 +75,7 @@ def write(match, rows, out, *, timer_enabled=True, no_contest=False):
                     frame=last,
                     random_seed=int(z["frame_pre_random_seed"]),
                     pre_frame=game.replay_pre_frames[0],
+                    post_frame=game.replay_post_frames[0],
                     post_slots=slots,
                     followers=z["followers"][order],
                     items=z["items"],

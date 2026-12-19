@@ -240,7 +240,8 @@ class GrowingReplay:
         if int(z["frame_id"])!=self.frame:
             raise RuntimeError("Growing replay got a discontinuous frame")
         self.w.write_frame(frame=self.frame,random_seed=int(z["frame_pre_random_seed"]),
-               pre_frame=self.sim.replay_pre_frames[0],post_slots=z["slots"][:2],
+               pre_frame=self.sim.replay_pre_frames[0],post_frame=self.sim.replay_post_frames[0],
+               post_slots=z["slots"][:2],
                followers=z["followers"][:2],items=z["items"],
                fod_platforms=z["stage"]["fod_platforms"],stadium=z["stage"])
         self.stocks=z["slots"]["stocks"][:2].tolist()

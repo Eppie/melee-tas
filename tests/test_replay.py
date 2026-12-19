@@ -1,0 +1,99 @@
+"""Slippi 3.18 post updates from raw and live simulator exports."""
+
+import os
+from pathlib import Path
+import struct
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+import peppi_py
+
+from arena import Match
+from examples.slipstream.demo import INPUTS, MATCH
+from melee_sim import dtypes
+import publish
+from replay import slp_writer as slp
+from theater import GrowingReplay
+from versus_playback import controller_inputs
+from viewer.records import records
+
+
+class ReplayMetadata(unittest.TestCase):
+    def test_character_usage_counts_each_post_update(self):
+        writer = slp.SlpWriter(32, [slp.PlayerSpec(19), slp.PlayerSpec(10)], gecko_list=bytes(8))
+        pre = np.zeros((), dtypes.replay_pre_frame)
+        post = np.zeros((), dtypes.replay_post_frame)
+        players = np.zeros(2, dtypes.gamestate_player_dtype())
+        followers = np.zeros_like(players)
+        pre["leaders"]["present"][:2] = post["leaders"]["present"][:2] = 1
+        players["present"] = 1
+        followers["char_id"][1] = 11
+        for i, char in enumerate([19, 7, 7]):
+            players["char_id"] = [char, 10]
+            # Nana has a separate update on the leader's port until she sleeps.
+            pre["followers"]["present"][1] = post["followers"]["present"][1] = i < 2
+            followers["present"][1] = i < 2
+            writer.write_frame(i - 123, 0, pre, post, players, followers)
+        with TemporaryDirectory() as temp:
+            replay = Path(temp) / "counts.slp"
+            writer.save(replay, slp.END_NO_CONTEST, [0, 1])
+            players = peppi_py.read_slippi(str(replay)).metadata["players"]
+        self.assertEqual(players["0"]["characters"], {"19": 1, "7": 2})
+        self.assertEqual(players["1"]["characters"], {"10": 3, "11": 2})
+
+
+@unittest.skipUnless(
+    os.environ.get("TAS_CODES") and (Path(os.environ.get("MSL_DATA_DIR", "data")) / "raw/GrBb.dat").is_file(),
+    "Set TAS_CODES and run make setup to test raw SLP export",
+)
+class ReplayExport(unittest.TestCase):
+    def test_slipstream_post_frames_and_live_stream(self):
+        rows = np.load(INPUTS, allow_pickle=False)
+        with TemporaryDirectory() as temp:
+            raw = Path(temp) / "raw.slp"
+            publish.write(MATCH, rows, raw, no_contest=True)
+            game = publish.check_inputs(MATCH, rows, raw)
+            live_path = Path(temp) / "live.slp"
+            live = GrowingReplay(MATCH, live_path)
+            try:
+                live.append(rows[:220])
+                live.append(rows[220:])
+            finally:
+                live.close()
+            buf = raw.read_bytes()
+            # The in-progress file leaves the raw length open and ends
+            # before the game-end event and metadata.
+            end = 15 + int.from_bytes(buf[11:15], "big") - 1 - slp.PAYLOAD_SIZES[slp.GAME_END]
+            self.assertEqual(live_path.read_bytes()[15:], buf[15:end])
+
+        # Reference from no-resync Dolphin playback, including the trade.
+        falcon, fox = [port.leader.post for port in game.frames.ports]
+        for player, expected in ((falcon, [40, 81, 172]), (fox, [54, 198])):
+            self.assertEqual((np.flatnonzero(np.asarray(player.l_cancel) == 1) - 123).tolist(), expected)
+        self.assertAlmostEqual(falcon.state_age[123 - 37].as_py(), 3.5151515)
+        i = 123 + 460
+        for player, expected in ((falcon, (538, 14, 1, 1, 178)), (fox, (13, 15, 1, 0, 179))):
+            self.assertEqual(tuple(getattr(player, k)[i].as_py() for k in (
+                "ground", "last_attack_landed", "combo_count", "last_hit_by", "animation_index"
+            )), expected)
+        ids = [struct.unpack_from(">HH", buf, start + 81)
+               for code, start, _ in records(buf)
+               if code == slp.POST_FRAME and struct.unpack_from(">i", buf, start + 1)[0] == 460]
+        self.assertEqual(ids, [(121, 122), (118, 123)])
+
+    def test_doubles_keeps_nana_on_the_correct_port(self):
+        match = Match(57219, "FINAL_DESTINATION", (18, 10, 1, 7),
+                      teams=(0, 1, 0, 1), friendly_fire=True)
+        rows = controller_inputs(match, 800)
+        with TemporaryDirectory() as temp:
+            raw = Path(temp) / "teams.slp"
+            publish.write(match, rows, raw, no_contest=True)
+            game = publish.check_inputs(match, rows, raw)
+        i = 123 + 387
+        self.assertEqual([p.leader.post.animation_index[i].as_py() for p in game.frames.ports],
+                         [303, 300, 2, 2])
+        nana = game.frames.ports[1].follower.post
+        self.assertEqual(nana.animation_index[i].as_py(), 314)
+        self.assertEqual([f[i].as_py() for f in nana.state_flags], [132, 0, 0, 0, 8])
+        self.assertEqual(game.metadata["players"]["1"]["characters"], {"10": 801, "11": 801})
