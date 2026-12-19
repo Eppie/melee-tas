@@ -11,10 +11,11 @@ import numpy as np
 import capsules
 import geometry
 from arena import Engine, Match, blank
-from melee_sim import Stage
+from melee_sim import Character, Stage
 import proposals
 import publish
 import roster
+from versus_playback import cases, controller_inputs
 
 
 class StageSelection(unittest.TestCase):
@@ -45,6 +46,22 @@ class StageSelection(unittest.TestCase):
         ))
         draw = {roster.resolve((1, 18), roster.stage("random-all"), i)[1] for i in range(512)}
         self.assertEqual(draw, set(roster.VERSUS_STAGES))
+
+    def test_playback_rotation_and_pads(self):
+        matches = list(cases(927401, 4))
+        self.assertEqual(matches, list(cases(927401, 4)))
+        self.assertEqual([m.stage for m in matches], [s.name for s in Stage])
+        for port in (0, 1):
+            self.assertEqual({m.chars[port] for m in matches}, set(Character))
+        for match in matches:
+            self.assertNotEqual(*match.chars)
+            self.assertEqual(match.stadium_transformations, match.stage == "POKEMON_STADIUM")
+        pads = controller_inputs(matches[0], 500)
+        np.testing.assert_array_equal(pads, controller_inputs(matches[0], 500))
+        np.testing.assert_array_equal(pads[:123], blank(123))
+        np.testing.assert_array_equal(pads[:, 2:], blank(500)[:, 2:])
+        for x, y in ((pads.main_x, pads.main_y), (pads.c_x, pads.c_y)):
+            self.assertLessEqual(np.hypot(x.astype(float), y).max(), 80)
 
     def test_worker_targets_match_python(self):
         header = Path(geometry.__file__).with_name("shelves.h")
@@ -78,6 +95,33 @@ class StageRollouts(unittest.TestCase):
             self.assertEqual(stocks, (2, 2))
             game = publish.check_inputs(match, tape, out)
             self.assertEqual([p.placement for p in game.end.players], [1, 0])
+
+    def check_leave_floor(self, seed, stocks, frames, stage, tick, actions):
+        match = next(m for m in cases(seed, stocks) if m.stage == stage.name)
+        tape = controller_inputs(match, frames)
+        # Row zero steps from frame -123 to -122. Save during the slide
+        # or fade, then replay through the first airborne frame.
+        start = tick + 122 - 36
+        window = tape[start:start + 48]
+        with Engine(match, threads=1) as engine:
+            engine.advance(tape[:start])
+            saved = engine.save()
+            checkpoint = engine.checkpoint()
+            trace = engine.advance(window)
+            self.assertEqual(trace.frame[36], tick)
+            np.testing.assert_array_equal(trace.p.action_id[35:37, 0], actions)
+            np.testing.assert_array_equal(trace.p.on_ground[35:37, 0], [1, 0])
+            engine.rollback(checkpoint)
+            self.assertEqual(engine.advance(window).tobytes(), trace.tobytes())
+        with Engine(match, threads=1) as restored:
+            restored.restore(saved)
+            self.assertEqual(restored.advance(window).tobytes(), trace.tobytes())
+
+    def test_kirby_stone_slides_off_onett_roof(self):
+        self.check_leave_floor(927401, 4, 2400, Stage.ONETT, 2265, [394, 397])
+
+    def test_young_link_drops_as_rainbow_cruise_platform_fades(self):
+        self.check_leave_floor(740239, 8, 4800, Stage.RAINBOW_CRUISE, 3547, [350, 353])
 
     def test_all_stage_openings(self):
         # Exercise the same scripts as the generator. Replay the actual pads

@@ -32,8 +32,25 @@ checked fighter states and 24,767 item updates across 12,296 frames.
 Eleven longer input sequences exposed differences on Peach’s Castle,
 Kongo Jungle, Brinstar, Rainbow Cruise, Green Greens, Fourside and Flat
 Zone. After the fixes, the comparisons passed across all 42,155 frames
-and 99,163 item updates. These samples cover one matchup and a limited
-set of hazard sequences.
+and 99,163 item updates.
+
+The [seeded playback check](README.md#optional-native-playback-and-film)
+rotates all 26 fighters through both ports on each full pass, with Stadium
+transformations enabled. The following runs matched Slippi Dolphin with
+resync disabled. The frame totals include the initial frame at -123 and
+stop early if a player runs out of stocks.
+
+| Seed | Stages | Stocks | Input limit | Frames compared | Item updates |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 927401 | All 29 | 4 | 2,400 | 67,603 | 145,413 |
+| 740239 | All 29 | 8 | 4,800 | 137,135 | 296,339 |
+| 267537 | 3, 9, 11, 18 | 20 | 9,600 | 38,404 | 46,484 |
+
+The [regression tests](tests/test_stages.py) also check when Kirby slides
+off the Onett roof in Stone and when Young Link falls through a fading
+Rainbow Cruise platform. Both transitions must repeat after rollback and
+after restoring a save in a fresh match. These runs sample a subset of
+fighter pairings and hazard sequences.
 
 The comparison checks item timing, identity, owner, movement, state, damage
 and timer. Slippi also records four item-specific bytes that can contain
