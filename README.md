@@ -49,6 +49,23 @@ directory under `.local/`.
 When upgrading from an older pin, move the old `simulator/` directory aside
 and rerun `make setup`. This preserves any local changes in the old checkout.
 
+## Optional faster simulator
+
+After `make setup`, install `lld-20` and `llvm-profdata-20` alongside
+`clang-20`. The first fast build trains a compiler profile using the extracted
+game data and controller inputs for all 29 stages. Later builds reuse the
+profile until the trainer or inputs change.
+
+```sh
+make fast
+TAS_FAST=1 ./tas test -v
+TAS_FAST=1 ./tas generate --stage stadium --matchup falcon-marth --seed 12 --budget fast
+```
+
+The launcher selects the matching simulator, search engine and probes together.
+Omit `TAS_FAST=1` to use the standard GNU build. The `--budget` option controls
+the amount of search work independently of the build.
+
 ## Export and generate
 
 Set `TAS_CODES` to a local, uncompressed Slippi 3.18 replay carrying the standard

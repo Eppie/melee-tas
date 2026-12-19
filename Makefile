@@ -6,7 +6,7 @@ SIM_URL := https://github.com/Eppie/melee-brute.git
 SIM_REV := f7000f0646b8de9ecc63c06d6dc36d7332febfbd
 .DEFAULT_GOAL := build
 
-.PHONY: build check-simulator setup test film
+.PHONY: build fast check-simulator setup test film
 check-simulator:
 	@if [ "$(TAS_SIM)" = "$(CURDIR)/simulator" ]; then \
 		set -eu; \
@@ -25,16 +25,19 @@ check-simulator:
 	@test -f "$(TAS_SIM)/src/melee/gr/grcorneria.c" && grep -q KONGO_JUNGLE_N64 "$(TAS_SIM)/melee_sim/config.py" || \
 		(echo "Set TAS_SIM to the TAS simulator with all 29 Versus stages. See README.md." >&2; exit 1)
 
-build: check-simulator
+fast:
+	$(MAKE) TAS_FAST=1 build
+
+build setup: check-simulator
 	uv sync --locked --python 3.12 --inexact
-	$(MAKE) -C "$(TAS_SIM)" -j$(JOBS) python-release
-	$(MAKE) -C showmatch engine.so tas-probes.so
+	@if [ "$@" = setup ]; then \
+		test -n "$(TAS_ISO)" || { echo "Set TAS_ISO to the path of your NTSC 1.02 ISO." >&2; exit 1; }; \
+		$(MAKE) -C "$(TAS_SIM)" extract ISO="$(TAS_ISO)"; \
+	fi
+	$(MAKE) -C "$(TAS_SIM)" -j$(JOBS) $(if $(filter 1,$(TAS_FAST)),python-fast,python-release)
+	$(MAKE) -C showmatch all
 	@mkdir -p .local
 	@printf '%s\n' "$(TAS_SIM)" > .local/simulator
-
-setup: build
-	@test -n "$(TAS_ISO)" || (echo "Set TAS_ISO to the path of your NTSC 1.02 ISO." >&2; exit 1)
-	$(MAKE) -C "$(TAS_SIM)" extract ISO="$(TAS_ISO)"
 
 test: build
 	./tas test -v

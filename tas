@@ -7,14 +7,22 @@ fi
 export TAS_SIM=${TAS_SIM:-"$root/simulator"}
 export TAS_SIM="$(realpath -m "$TAS_SIM")"
 export PYTHONPATH="$root:$root/showmatch:$TAS_SIM"
-export MSL_CORE_LIBRARY="$TAS_SIM/build/melee_core/python-release/libmelee_core.so"
+core="$TAS_SIM/build/melee_core"
+engine="$root/showmatch"
+build=build
+if [[ ${TAS_FAST:-0} == 1 ]]; then
+    core="$core/fast"
+    engine="$core/melee-tas"
+    build=fast
+fi
+export MSL_CORE_LIBRARY="$core/python-release/libmelee_core.so"
 export MSL_DATA_DIR=${MSL_DATA_DIR:-"$TAS_SIM/data"}
-export TAS_ENGINE="$root/showmatch/engine.so"
+export TAS_ENGINE="$engine/engine.so"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=16 OMP_WAIT_POLICY=PASSIVE GOMP_SPINCOUNT=20000
 export PATH="$root/.venv/bin:$PATH"
 export PYTHONDONTWRITEBYTECODE=1
 if [[ ! -x "$root/.venv/bin/python" || ! -f "$TAS_ENGINE" || ! -f "$MSL_CORE_LIBRARY" ]]; then
-    echo "Run make build with TAS_SIM pointing at the simulator source first." >&2
+    echo "Run make $build with TAS_SIM pointing at the simulator source first." >&2
     exit 1
 fi
 case "${1:-}" in
