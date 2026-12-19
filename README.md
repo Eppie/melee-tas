@@ -5,10 +5,8 @@ Slippi replays. Both players search for attacks, escapes and recoveries. A local
 simulator evaluates both controllers. The camera and Dolphin playback tools
 are optional.
 
-The generator supports all 26 fighters on the six tournament stages and Big
-Blue. The [experimental simulator](RELEASE.md#versus-stages) has passed
-stage checks on all 29 Versus stages. The other 22 stages still need
-generator integration before they can be selected here.
+Choose any of the 26 fighters and [29 Versus stages](RELEASE.md#versus-stages).
+The generator accepts stage names and Slippi IDs.
 
 [The simulator fork](https://github.com/Eppie/melee-brute/tree/tas) provides
 the gameplay code, checkpoints and replay hooks. Setup downloads the tested
@@ -38,12 +36,18 @@ make setup
 The demo checks actions, positions, damage and stocks for both fighters on all
 668 controller frames. The replay also has an initial reset frame.
 
-Run `make test` for a build and four basic checks without a disc image. Setup
-keeps the pinned source and extracted game data in the ignored `simulator/`
+Run `make test` to build and check the roster, replay tools and stage selection
+without a disc image. After setup it also tests openings and rollback on every
+stage. Set `TAS_CODES` to include replay export in that check.
+
+Setup keeps the pinned source and extracted game data in the ignored `simulator/`
 directory. To use an existing compatible simulator checkout, export `TAS_SIM`
 with its absolute path before building. Use `make build` if that checkout
 already has the current extracted data. The build remembers the simulator
 directory under `.local/`.
+
+When upgrading from an older pin, move the old `simulator/` directory aside
+and rerun `make setup`. This preserves any local changes in the old checkout.
 
 ## Export and generate
 
@@ -57,12 +61,16 @@ removes its freeze block during export.
 export TAS_CODES=/absolute/path/to/a/compatible.slp
 ./tas demo --out Slipstream.slp
 ./tas generate --matchup falcon-fox --stage bigblue --seed 322776 --budget fast
-./tas generate --matchup random --stage random --budget fast
+./tas generate --matchup fox-marth --stage "Poké Floats" --budget fast
+./tas generate --matchup random --stage random-all --budget fast
 ```
 
 The demo reproduces the selected opening stock. Generating a match with the
-same seed runs a fresh four-stock search. Random stage selection samples the
-six tournament stages. Select Big Blue explicitly with `--stage bigblue`.
+same seed runs a fresh four-stock search. Use `--stage random` for the original
+six tournament stages or `--stage random-all` for all 29. Run
+`./tas generate --help` for the names and IDs. For example, `--stage 23`
+also selects Poké Floats.
+
 The generator writes the replay, inputs and diagnostics to a new directory
 under `showmatch/runs/`. Use `--out` to select a different directory.
 

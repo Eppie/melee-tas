@@ -13,24 +13,34 @@ and sound cues are specific to the example match.
 
 ## Versus stages
 
-The generator supports Battlefield, Final Destination, Dream Land N64,
-Fountain of Dreams, Pokémon Stadium, Yoshi’s Story and Big Blue. Seeded
-random selection draws from the first six. Use `--stage bigblue` to select
-Big Blue explicitly.
+All 29 Versus stages are selectable with the pinned simulator. The original
+seeded `--stage random` draw still uses Battlefield, Final Destination,
+Dream Land N64, Fountain of Dreams, Pokémon Stadium and Yoshi’s Story.
+Use `--stage random-all` to include every stage.
 
-The [experimental branch](https://github.com/Eppie/melee-brute/tree/versus-stages)
-has implementations for all 29 stages. Its Big Blue code and data loader
-differ from the pinned version. Keep this branch in a separate checkout
-while testing.
+On moving and split layouts the generator reads the current collision
+floors near each fighter to choose destinations and plan recoveries.
+Large gaps and long recoveries can stall searches with a narrow beam
+or a small batch. Start with a preset budget such as `--budget fast`.
 
-All 29 stages passed the simulator’s [stage checks](https://github.com/Eppie/melee-brute/tree/versus-stages#what-the-stage-checks-cover),
-including 28,680 randomized steps per stage with repeated copies and
-restores. In a separate two-seed Fox and Marth comparison, the tested
-fighter, item and random state matched Slippi Dolphin on every stage.
+The [simulator checks](https://github.com/Eppie/melee-brute/tree/tas#what-the-stage-checks-cover)
+cover stage behavior, checkpoints and restores. The integrated generator
+also passed a Fox and Marth opening on every stage with seed 671513 and
+Pokémon Stadium frozen. With resync disabled, Slippi Dolphin matched the
+checked fighter states and 24,767 item updates across 12,296 frames.
 
-Before enabling the additional stages here, reconcile the simulator versions
-and check targeting, recovery and replay export in the generator. The seeded
-six-stage draw stays unchanged.
+Eleven longer input sequences exposed differences on Peach’s Castle,
+Kongo Jungle, Brinstar, Rainbow Cruise, Green Greens, Fourside and Flat
+Zone. After the fixes, the comparisons passed across all 42,155 frames
+and 99,163 item updates. These samples cover one matchup and a limited
+set of hazard sequences.
+
+The comparison checks item timing, identity, owner, movement, state, damage
+and timer. Slippi also records four item-specific bytes that can contain
+unused memory or game addresses. The simulator preserves the tool variant
+and the stage hazard’s attachment mode, and omits host addresses from
+those fields. Use `--playback verify` for native metadata and an independent
+check of a new export before sharing it.
 
 ## Playback and filming
 
