@@ -6,7 +6,7 @@ SIM_URL := https://github.com/Eppie/melee-brute.git
 SIM_REV := ad254ef78d7db3aae895ece5d558c6ec804ea0e9
 .DEFAULT_GOAL := build
 
-.PHONY: build check-simulator setup
+.PHONY: build check-simulator setup test
 check-simulator:
 	@if [ "$(TAS_SIM)" = "$(CURDIR)/simulator" ]; then \
 		set -eu; \
@@ -35,3 +35,6 @@ build: check-simulator
 setup: build
 	@test -n "$(TAS_ISO)" || (echo "Set TAS_ISO to the path of your NTSC 1.02 ISO." >&2; exit 1)
 	$(MAKE) -C "$(TAS_SIM)" extract ISO="$(TAS_ISO)"
+
+test: build
+	./tas test -v
