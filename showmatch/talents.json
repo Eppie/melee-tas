@@ -1,0 +1,4024 @@
+{
+  "0": {
+    "air": {
+      "down": {
+        "advance": 22.6,
+        "attack": {
+          "reach": 8.28,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 1.1,
+        "states": [
+          350,
+          349
+        ],
+        "steer": 45.2
+      },
+      "neutral": {
+        "advance": 28.3,
+        "duration": 43,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.7,
+        "shot": {
+          "kind": 48,
+          "tick": 13,
+          "vx": 1.48,
+          "vy": -0.3
+        },
+        "states": [
+          344
+        ],
+        "steer": 56.7
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 18.66,
+          "tick": 11
+        },
+        "duration": 35,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 19.4,
+        "states": [
+          346
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 29.2,
+        "attack": {
+          "reach": 13.09,
+          "tick": 2
+        },
+        "duration": 37,
+        "phase": 8.1,
+        "protected": 4,
+        "rise": 30.3,
+        "states": [
+          348
+        ],
+        "steer": 58.5
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 31.6,
+        "attack": {
+          "reach": 8.28,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 1.1,
+        "states": [
+          350,
+          349
+        ],
+        "steer": 61.7
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 43,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 48,
+          "tick": 13,
+          "vx": 1.48,
+          "vy": -0.3
+        },
+        "states": [
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 21.27,
+          "tick": 11
+        },
+        "duration": 35,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          345
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 30.8,
+        "attack": {
+          "reach": 13.08,
+          "tick": 2
+        },
+        "duration": 37,
+        "phase": 0.0,
+        "protected": 4,
+        "rise": 40.4,
+        "states": [
+          347
+        ],
+        "steer": 61.6
+      }
+    },
+    "horizontal": [
+      9,
+      12,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "hover": [],
+    "jump_rise": 26.7,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {
+      "side": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    }
+  },
+  "1": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 8.03,
+          "tick": 0
+        },
+        "duration": 39,
+        "jump": 3,
+        "phase": 0.0,
+        "protected": 1,
+        "rise": 40.2,
+        "states": [
+          365,
+          366,
+          368
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 16.9,
+        "duration": 26,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 6.4,
+        "shot": {
+          "kind": 54,
+          "tick": 9,
+          "vx": 7.0,
+          "vy": 0.0
+        },
+        "states": [
+          344,
+          345,
+          346
+        ],
+        "steer": 33.7
+      },
+      "side": {
+        "advance": 83.7,
+        "duration": 55,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          350,
+          351,
+          352
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 77.3,
+        "attack": {
+          "reach": 8.2,
+          "tick": 19
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 71.6,
+        "states": [
+          354,
+          356
+        ],
+        "steer": 154.6
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 8.6,
+          "tick": 0
+        },
+        "duration": 39,
+        "jump": 3,
+        "phase": 0.0,
+        "protected": 1,
+        "rise": 31.3,
+        "states": [
+          360,
+          361,
+          363
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 40,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 54,
+          "tick": 11,
+          "vx": 7.0,
+          "vy": 0.0
+        },
+        "states": [
+          341,
+          342,
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 79.3,
+        "duration": 63,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          347,
+          348,
+          349
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 77.3,
+        "attack": {
+          "reach": 8.2,
+          "tick": 19
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 77.3,
+        "states": [
+          353,
+          356
+        ],
+        "steer": 154.6
+      }
+    },
+    "horizontal": [],
+    "hover": [],
+    "jump_rise": 40.2,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {
+      "down": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  },
+  "10": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 15.3,
+        "shot": {
+          "kind": 107,
+          "tick": 15,
+          "vx": 1.77,
+          "vy": -0.8
+        },
+        "states": [
+          358,
+          357
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 6.2,
+          "tick": 14
+        },
+        "duration": 42,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 10.5,
+        "shot": {
+          "kind": 106,
+          "tick": 8,
+          "vx": 0.0,
+          "vy": -0.6
+        },
+        "states": [
+          342
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 72.3,
+        "attack": {
+          "reach": 12.11,
+          "tick": 9
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 16.6,
+        "states": [
+          346,
+          344
+        ],
+        "steer": 87.0
+      },
+      "up": {
+        "advance": 43.5,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 93.3,
+        "states": [
+          352,
+          353,
+          354
+        ],
+        "steer": 87.0
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 107,
+          "tick": 15,
+          "vx": 1.71,
+          "vy": -0.91
+        },
+        "states": [
+          357
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 5.78,
+          "tick": 14
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 106,
+          "tick": 8,
+          "vx": 0.0,
+          "vy": -0.6
+        },
+        "states": [
+          341
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 57.9,
+        "attack": {
+          "reach": 12.11,
+          "tick": 9
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          344
+        ],
+        "steer": 99.1
+      },
+      "up": {
+        "advance": 41.8,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 86.8,
+        "states": [
+          347,
+          348,
+          354
+        ],
+        "steer": 83.6
+      }
+    },
+    "horizontal": [
+      12,
+      13
+    ],
+    "hover": [],
+    "jump_rise": 32.5,
+    "jumps": 2,
+    "partner": true,
+    "reflect": {}
+  },
+  "12": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 11.72,
+          "tick": 45
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.6,
+        "shot": {
+          "kind": 81,
+          "tick": 19,
+          "vx": 0.0,
+          "vy": -5.0
+        },
+        "states": [
+          363,
+          364,
+          360,
+          361
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 40.8,
+        "duration": 57,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.6,
+        "shot": {
+          "kind": 89,
+          "tick": 17,
+          "vx": 1.15,
+          "vy": -0.96
+        },
+        "states": [
+          342,
+          341
+        ],
+        "steer": 72.4
+      },
+      "side": {
+        "advance": 59.2,
+        "attack": {
+          "reach": 3.91,
+          "tick": 17
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 6.9,
+        "states": [
+          348,
+          352,
+          350,
+          351,
+          346
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 78.5,
+        "attack": {
+          "reach": 1.9,
+          "tick": 12
+        },
+        "duration": 68,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 54.6,
+        "states": [
+          356,
+          357,
+          358
+        ],
+        "steer": 146.4
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 11.72,
+          "tick": 39
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 81,
+          "tick": 19,
+          "vx": 0.0,
+          "vy": -5.0
+        },
+        "states": [
+          359,
+          360,
+          361
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 57,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 89,
+          "tick": 17,
+          "vx": 1.15,
+          "vy": -0.96
+        },
+        "states": [
+          341
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 59.2,
+        "attack": {
+          "reach": 3.91,
+          "tick": 17
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 8.0,
+        "states": [
+          343,
+          347,
+          350,
+          346
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 77.4,
+        "attack": {
+          "reach": 4.73,
+          "tick": 12
+        },
+        "duration": 66,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 54.8,
+        "states": [
+          353,
+          357,
+          358
+        ],
+        "steer": 131.9
+      }
+    },
+    "horizontal": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "hover": [],
+    "jump_rise": 29.44,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "13": {
+    "air": {
+      "down": {
+        "advance": 36.4,
+        "duration": 53,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 5.7,
+        "shot": {
+          "kind": 93,
+          "tick": 9,
+          "vx": 0.0,
+          "vy": 0.5
+        },
+        "states": [
+          356,
+          355
+        ],
+        "steer": 68.9
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 43,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 17.9,
+        "shot": {
+          "kind": 94,
+          "tick": 14,
+          "vx": 1.5,
+          "vy": 0.0
+        },
+        "states": [
+          347,
+          348
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 17.9,
+        "shot": {
+          "kind": 95,
+          "tick": 14,
+          "vx": 0.6,
+          "vy": 0.0
+        },
+        "states": [
+          352
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 16.9,
+        "attack": {
+          "reach": 7.55,
+          "tick": 3
+        },
+        "duration": 47,
+        "phase": 7.1,
+        "protected": 3,
+        "rise": 46.1,
+        "states": [
+          354
+        ],
+        "steer": 33.9
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 35.9,
+        "duration": 53,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 8.6,
+        "shot": {
+          "kind": 93,
+          "tick": 9,
+          "vx": 0.0,
+          "vy": 0.5
+        },
+        "states": [
+          355,
+          356,
+          355
+        ],
+        "steer": 69.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          343,
+          344
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 95,
+          "tick": 21,
+          "vx": 0.6,
+          "vy": 0.0
+        },
+        "states": [
+          350
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 36.7,
+        "attack": {
+          "reach": 8.28,
+          "tick": 3
+        },
+        "duration": 49,
+        "phase": 1.4,
+        "protected": 5,
+        "rise": 44.5,
+        "states": [
+          353
+        ],
+        "steer": 73.4
+      }
+    },
+    "horizontal": [
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27
+    ],
+    "hover": [],
+    "jump_rise": 26.12,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "14": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 7.08,
+          "tick": 18
+        },
+        "duration": 63,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 2.0,
+        "shot": {
+          "kind": 88,
+          "tick": 23,
+          "vx": -0.8,
+          "vy": 0.48
+        },
+        "states": [
+          368,
+          367
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 18.16,
+          "tick": 16
+        },
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 15.7,
+        "states": [
+          351
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 83.9,
+        "attack": {
+          "reach": 10.84,
+          "tick": 40
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 18.0,
+        "states": [
+          360,
+          361,
+          362,
+          357
+        ],
+        "steer": 158.3
+      },
+      "up": {
+        "advance": 0.0,
+        "duration": 54,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 15.7,
+        "shot": {
+          "kind": 86,
+          "tick": 17,
+          "vx": 0.18,
+          "vy": 0.59
+        },
+        "states": [
+          365,
+          364
+        ],
+        "steer": 0.0
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 16.1,
+        "attack": {
+          "reach": 7.11,
+          "tick": 26
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 37.7,
+        "shot": {
+          "kind": 88,
+          "tick": 35,
+          "vx": -0.8,
+          "vy": 0.48
+        },
+        "states": [
+          366,
+          368,
+          367
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 17.06,
+          "tick": 16
+        },
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          346
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 100.7,
+        "attack": {
+          "reach": 10.84,
+          "tick": 33
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 18.0,
+        "states": [
+          360,
+          361,
+          362,
+          357
+        ],
+        "steer": 92.0
+      },
+      "up": {
+        "advance": 0.0,
+        "duration": 54,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 86,
+          "tick": 17,
+          "vx": 0.18,
+          "vy": 0.59
+        },
+        "states": [
+          364
+        ],
+        "steer": 0.0
+      }
+    },
+    "horizontal": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "hover": [],
+    "jump_rise": 52.5,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "15": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 2.58,
+          "tick": 0
+        },
+        "duration": 69,
+        "phase": 8.7,
+        "protected": 26,
+        "rise": 8.7,
+        "states": [
+          372,
+          371
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 21.6,
+        "attack": {
+          "reach": 1.95,
+          "tick": 15
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 9.0,
+        "states": [
+          354,
+          358,
+          350
+        ],
+        "steer": 3.1
+      },
+      "side": {
+        "advance": 29.2,
+        "attack": {
+          "reach": 15.81,
+          "tick": 11
+        },
+        "duration": 45,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 15.6,
+        "states": [
+          364
+        ],
+        "steer": 10.8
+      },
+      "up": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 11.69,
+          "tick": 27
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 8.7,
+        "states": [
+          368,
+          367
+        ],
+        "steer": 0.0
+      }
+    },
+    "air_states": [
+      341,
+      29
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 2.09,
+          "tick": 0
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 26,
+        "rise": 0.0,
+        "states": [
+          371
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 16.2,
+        "attack": {
+          "reach": 6.41,
+          "tick": 15
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          346,
+          350
+        ],
+        "steer": 20.5
+      },
+      "side": {
+        "advance": 14.1,
+        "attack": {
+          "reach": 15.13,
+          "tick": 11
+        },
+        "duration": 45,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          363
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 11.69,
+          "tick": 27
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          367
+        ],
+        "steer": 0.0
+      }
+    },
+    "horizontal": [],
+    "hover": [],
+    "jump_rise": 20.45,
+    "jumps": 6,
+    "partner": false,
+    "reflect": {}
+  },
+  "16": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": -0.1,
+        "shot": {
+          "kind": 110,
+          "tick": 14,
+          "vx": 2.7,
+          "vy": 0.0
+        },
+        "states": [
+          360,
+          359
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 9.82,
+          "tick": 17
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 3.7,
+        "states": [
+          346,
+          347,
+          342
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 27.68,
+          "tick": 11
+        },
+        "duration": 55,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 13.0,
+        "states": [
+          352,
+          351
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 62.5,
+        "duration": 32,
+        "phase": 54.6,
+        "protected": 10,
+        "rise": 60.7,
+        "states": [
+          356,
+          357,
+          358
+        ],
+        "steer": 124.9
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 110,
+          "tick": 14,
+          "vx": 2.7,
+          "vy": 0.0
+        },
+        "states": [
+          359
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 11.02,
+          "tick": 17
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          341,
+          342
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 27.6,
+          "tick": 11
+        },
+        "duration": 55,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          351
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 62.5,
+        "duration": 32,
+        "phase": 50.0,
+        "protected": 10,
+        "rise": 56.0,
+        "states": [
+          353,
+          357,
+          358
+        ],
+        "steer": 122.7
+      }
+    },
+    "horizontal": [
+      10
+    ],
+    "hover": [],
+    "jump_rise": 59.03,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "17": {
+    "air": {
+      "down": {
+        "advance": 69.7,
+        "attack": {
+          "reach": 9.88,
+          "tick": 5
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": -0.8,
+        "states": [
+          358,
+          357
+        ],
+        "steer": 110.1
+      },
+      "neutral": {
+        "advance": 25.2,
+        "duration": 46,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 23.8,
+        "shot": {
+          "kind": 105,
+          "tick": 16,
+          "vx": 1.2,
+          "vy": 0.0
+        },
+        "states": [
+          342
+        ],
+        "steer": 50.3
+      },
+      "side": {
+        "advance": 60.9,
+        "attack": {
+          "reach": 7.08,
+          "tick": 21
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 7.3,
+        "states": [
+          349,
+          353,
+          351,
+          352
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 1.5,
+        "attack": {
+          "reach": 6.82,
+          "tick": 4
+        },
+        "duration": 39,
+        "phase": 1.8,
+        "protected": 4,
+        "rise": 41.8,
+        "states": [
+          356
+        ],
+        "steer": 3.0
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 89.1,
+        "attack": {
+          "reach": 8.52,
+          "tick": 5
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          357
+        ],
+        "steer": 136.6
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 46,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 105,
+          "tick": 16,
+          "vx": 1.2,
+          "vy": 0.0
+        },
+        "states": [
+          341
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 59.7,
+        "attack": {
+          "reach": 7.08,
+          "tick": 21
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 8.0,
+        "states": [
+          343,
+          347,
+          351,
+          346
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 1.6,
+        "attack": {
+          "reach": 6.85,
+          "tick": 4
+        },
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 4,
+        "rise": 45.9,
+        "states": [
+          355
+        ],
+        "steer": 3.2
+      }
+    },
+    "horizontal": [
+      9,
+      10,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "hover": [],
+    "jump_rise": 32.74,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "18": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": -0.0,
+        "states": [
+          371,
+          369
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 12.56,
+          "tick": 15
+        },
+        "duration": 44,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 16.5,
+        "states": [
+          345,
+          347
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 8.26,
+          "tick": 5
+        },
+        "duration": 29,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 7.8,
+        "states": [
+          358
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 30.5,
+        "attack": {
+          "reach": 13.64,
+          "tick": 4
+        },
+        "duration": 39,
+        "phase": 1.3,
+        "protected": 1,
+        "rise": 50.7,
+        "states": [
+          368
+        ],
+        "steer": 60.9
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          369
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 13.01,
+          "tick": 15
+        },
+        "duration": 44,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          341,
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 15.88,
+          "tick": 5
+        },
+        "duration": 29,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          349
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 30.5,
+        "attack": {
+          "reach": 14.32,
+          "tick": 4
+        },
+        "duration": 39,
+        "phase": 3.2,
+        "protected": 1,
+        "rise": 47.2,
+        "states": [
+          367
+        ],
+        "steer": 54.6
+      }
+    },
+    "horizontal": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hover": [],
+    "jump_rise": 25.19,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "19": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 43,
+        "phase": 4.6,
+        "protected": 10,
+        "rise": 6.8,
+        "states": [
+          357
+        ],
+        "steer": 0.0,
+        "transform": true
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 17.5,
+          "tick": 11
+        },
+        "duration": 59,
+        "phase": 0.7,
+        "protected": 8,
+        "rise": 0.0,
+        "states": [
+          342,
+          341
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 108,
+          "tick": 11,
+          "vx": 0.5,
+          "vy": 0.0
+        },
+        "states": [
+          346,
+          347,
+          348,
+          345
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 95.1,
+        "attack": {
+          "reach": 9.32,
+          "tick": 9
+        },
+        "duration": 69,
+        "phase": 84.0,
+        "protected": 21,
+        "rise": 88.9,
+        "states": [
+          352,
+          353,
+          354
+        ],
+        "steer": 190.2
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 43,
+        "phase": 0.0,
+        "protected": 10,
+        "rise": 0.0,
+        "states": [
+          355
+        ],
+        "steer": 0.0,
+        "transform": true
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 17.5,
+          "tick": 11
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 8,
+        "rise": 0.0,
+        "states": [
+          341
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 108,
+          "tick": 11,
+          "vx": 0.5,
+          "vy": 0.0
+        },
+        "states": [
+          343,
+          344,
+          345
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 95.1,
+        "attack": {
+          "reach": 9.17,
+          "tick": 9
+        },
+        "duration": 69,
+        "phase": 84.0,
+        "protected": 21,
+        "rise": 89.0,
+        "states": [
+          349,
+          353,
+          354
+        ],
+        "steer": 181.5
+      }
+    },
+    "horizontal": [
+      9,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "hover": [],
+    "jump_rise": 21.44,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {
+      "neutral": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    }
+  },
+  "2": {
+    "air": {
+      "down": {
+        "advance": 14.6,
+        "attack": {
+          "reach": 9.38,
+          "tick": 14
+        },
+        "duration": 68,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 3.6,
+        "states": [
+          359,
+          360
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 12.3,
+        "attack": {
+          "reach": 15.08,
+          "tick": 51
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 15.3,
+        "states": [
+          348,
+          347
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 56.3,
+        "attack": {
+          "reach": 9.68,
+          "tick": 17
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          351
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 70.0,
+        "attack": {
+          "reach": 17.23,
+          "tick": 12
+        },
+        "duration": 64,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 37.6,
+        "states": [
+          354
+        ],
+        "steer": 140.0
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 93.9,
+        "attack": {
+          "reach": 11.3,
+          "tick": 13
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          357,
+          358
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 12.3,
+        "attack": {
+          "reach": 15.08,
+          "tick": 51
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          347
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 58.4,
+        "attack": {
+          "reach": 10.06,
+          "tick": 14
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          349
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 62.4,
+        "attack": {
+          "reach": 17.23,
+          "tick": 12
+        },
+        "duration": 64,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 48.9,
+        "states": [
+          353
+        ],
+        "steer": 124.8
+      }
+    },
+    "horizontal": [
+      10
+    ],
+    "hover": [],
+    "jump_rise": 28.56,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "20": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.9,
+        "states": [
+          359
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 38,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.9,
+        "shot": {
+          "kind": 65,
+          "tick": 13,
+          "vx": 1.35,
+          "vy": 0.12
+        },
+        "states": [
+          347,
+          349
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 45,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.9,
+        "shot": {
+          "kind": 61,
+          "tick": 26,
+          "vx": 2.9,
+          "vy": 0.0
+        },
+        "states": [
+          353,
+          350
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 46.8,
+        "attack": {
+          "reach": 16.42,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 47.4,
+        "states": [
+          357
+        ],
+        "steer": 93.6
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          358
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 38,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 65,
+          "tick": 13,
+          "vx": 1.35,
+          "vy": 0.12
+        },
+        "states": [
+          344,
+          346
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 45,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 61,
+          "tick": 26,
+          "vx": 2.9,
+          "vy": 0.0
+        },
+        "states": [
+          350
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 12.06,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          356
+        ],
+        "steer": 0.0
+      }
+    },
+    "horizontal": [
+      10,
+      11
+    ],
+    "hover": [],
+    "jump_rise": 23.01,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "21": {
+    "air": {
+      "down": {
+        "advance": 22.6,
+        "attack": {
+          "reach": 8.28,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 1.1,
+        "states": [
+          350,
+          349
+        ],
+        "steer": 45.2
+      },
+      "neutral": {
+        "advance": 29.0,
+        "duration": 43,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.7,
+        "shot": {
+          "kind": 49,
+          "tick": 13,
+          "vx": 1.07,
+          "vy": -0.94
+        },
+        "states": [
+          344
+        ],
+        "steer": 58.1
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 17.22,
+          "tick": 11
+        },
+        "duration": 35,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 14.3,
+        "states": [
+          346
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 29.2,
+        "attack": {
+          "reach": 13.08,
+          "tick": 2
+        },
+        "duration": 37,
+        "phase": 3.0,
+        "protected": 1,
+        "rise": 35.4,
+        "states": [
+          348
+        ],
+        "steer": 58.4
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 31.6,
+        "attack": {
+          "reach": 8.28,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 1.1,
+        "states": [
+          350,
+          349
+        ],
+        "steer": 61.7
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 43,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 49,
+          "tick": 13,
+          "vx": 1.07,
+          "vy": -0.94
+        },
+        "states": [
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 18.07,
+          "tick": 11
+        },
+        "duration": 35,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          345
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 30.7,
+        "attack": {
+          "reach": 13.08,
+          "tick": 2
+        },
+        "duration": 37,
+        "phase": 0.0,
+        "protected": 1,
+        "rise": 40.4,
+        "states": [
+          347
+        ],
+        "steer": 61.5
+      }
+    },
+    "horizontal": [
+      9,
+      12,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      23,
+      24,
+      25
+    ],
+    "hover": [],
+    "jump_rise": 26.7,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {
+      "side": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    }
+  },
+  "22": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 6.04,
+          "tick": 0
+        },
+        "duration": 39,
+        "jump": 3,
+        "phase": 0.0,
+        "protected": 1,
+        "rise": 41.8,
+        "states": [
+          365,
+          366,
+          368
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 29.5,
+        "duration": 42,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 20.7,
+        "shot": {
+          "kind": 55,
+          "tick": 12,
+          "vx": 5.0,
+          "vy": 0.0
+        },
+        "states": [
+          344,
+          345,
+          346
+        ],
+        "steer": 59.0
+      },
+      "side": {
+        "advance": 77.1,
+        "duration": 54,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          350,
+          351,
+          352
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 64.6,
+        "attack": {
+          "reach": 5.35,
+          "tick": 42
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 56.4,
+        "states": [
+          354,
+          356,
+          358
+        ],
+        "steer": 129.3
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 6.69,
+          "tick": 0
+        },
+        "duration": 39,
+        "jump": 3,
+        "phase": 0.0,
+        "protected": 1,
+        "rise": 51.5,
+        "states": [
+          360,
+          361,
+          363
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 57,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 55,
+          "tick": 22,
+          "vx": 5.0,
+          "vy": 0.0
+        },
+        "states": [
+          341,
+          342,
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 60.0,
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          347,
+          348,
+          349
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 64.6,
+        "attack": {
+          "reach": 5.35,
+          "tick": 42
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 62.4,
+        "states": [
+          353,
+          356,
+          358
+        ],
+        "steer": 124.7
+      }
+    },
+    "horizontal": [],
+    "hover": [],
+    "jump_rise": 41.78,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {
+      "down": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "23": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 10.94,
+          "tick": 46
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.6,
+        "shot": {
+          "kind": 82,
+          "tick": 19,
+          "vx": 0.0,
+          "vy": -5.0
+        },
+        "states": [
+          363,
+          364,
+          360,
+          361
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 40.8,
+        "duration": 57,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.6,
+        "shot": {
+          "kind": 91,
+          "tick": 17,
+          "vx": 1.15,
+          "vy": -0.96
+        },
+        "states": [
+          342,
+          341
+        ],
+        "steer": 72.0
+      },
+      "side": {
+        "advance": 59.1,
+        "attack": {
+          "reach": 3.91,
+          "tick": 17
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 3.0,
+        "states": [
+          348,
+          352,
+          350,
+          351,
+          346
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 76.3,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 52.2,
+        "states": [
+          356,
+          357,
+          358
+        ],
+        "steer": 149.0
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 10.94,
+          "tick": 39
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 82,
+          "tick": 19,
+          "vx": 0.0,
+          "vy": -5.0
+        },
+        "states": [
+          359,
+          360,
+          361
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 57,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 91,
+          "tick": 17,
+          "vx": 1.15,
+          "vy": -0.96
+        },
+        "states": [
+          341
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 57.5,
+        "attack": {
+          "reach": 3.91,
+          "tick": 17
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 4.1,
+        "states": [
+          343,
+          347,
+          350,
+          346
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 76.3,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 52.4,
+        "states": [
+          353,
+          357,
+          358
+        ],
+        "steer": 131.4
+      }
+    },
+    "horizontal": [],
+    "hover": [],
+    "jump_rise": 29.44,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "24": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": -0.0,
+        "states": [
+          378,
+          375
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 12.66,
+          "tick": 17
+        },
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": -0.1,
+        "shot": {
+          "kind": 122,
+          "tick": 17,
+          "vx": 0.2,
+          "vy": 1.4
+        },
+        "states": [
+          354,
+          353
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 13.29,
+          "tick": 15
+        },
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.7,
+        "states": [
+          371,
+          362
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 37.9,
+        "attack": {
+          "reach": 4.69,
+          "tick": 0
+        },
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 75.6,
+        "states": [
+          374
+        ],
+        "steer": 75.7
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          375
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 12.66,
+          "tick": 17
+        },
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 122,
+          "tick": 17,
+          "vx": 0.6,
+          "vy": 1.2
+        },
+        "states": [
+          353
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 13.29,
+          "tick": 15
+        },
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          362
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 36.8,
+        "attack": {
+          "reach": 4.69,
+          "tick": 0
+        },
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 75.6,
+        "states": [
+          373
+        ],
+        "steer": 73.7
+      }
+    },
+    "horizontal": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      17
+    ],
+    "hover": [],
+    "jump_rise": 26.7,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "25": {
+    "air": {
+      "down": {
+        "advance": 17.2,
+        "attack": {
+          "reach": 6.32,
+          "tick": 14
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 4.0,
+        "states": [
+          359,
+          360
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 8.6,
+        "states": [
+          348,
+          347
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 45.2,
+        "attack": {
+          "reach": 11.17,
+          "tick": 17
+        },
+        "duration": 56,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          351
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 59.2,
+        "attack": {
+          "reach": 19.4,
+          "tick": 12
+        },
+        "duration": 64,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 41.9,
+        "states": [
+          354
+        ],
+        "steer": 118.4
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 69.4,
+        "attack": {
+          "reach": 12.11,
+          "tick": 13
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          357,
+          358
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          347
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 48.3,
+        "attack": {
+          "reach": 7.37,
+          "tick": 14
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          349
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 50.8,
+        "attack": {
+          "reach": 19.4,
+          "tick": 12
+        },
+        "duration": 64,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 54.5,
+        "states": [
+          353
+        ],
+        "steer": 101.5
+      }
+    },
+    "horizontal": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "hover": [],
+    "jump_rise": 22.23,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "26": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": -0.1,
+        "states": [
+          371,
+          369
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 11.96,
+          "tick": 15
+        },
+        "duration": 44,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.7,
+        "states": [
+          345,
+          347,
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 7.9,
+          "tick": 5
+        },
+        "duration": 29,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 8.4,
+        "states": [
+          358
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 43.6,
+        "attack": {
+          "reach": 14.26,
+          "tick": 8
+        },
+        "duration": 48,
+        "phase": 5.1,
+        "protected": 1,
+        "rise": 43.8,
+        "states": [
+          368
+        ],
+        "steer": 87.2
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          369
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 12.38,
+          "tick": 15
+        },
+        "duration": 44,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          341,
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 15.04,
+          "tick": 5
+        },
+        "duration": 29,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          349
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 43.1,
+        "attack": {
+          "reach": 14.89,
+          "tick": 8
+        },
+        "duration": 48,
+        "phase": 3.0,
+        "protected": 1,
+        "rise": 44.4,
+        "states": [
+          367
+        ],
+        "steer": 80.3
+      }
+    },
+    "horizontal": [
+      10,
+      12,
+      13,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "hover": [],
+    "jump_rise": 21.82,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "3": {
+    "air": {
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 17.1,
+        "states": [
+          374,
+          375,
+          370
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 18.36,
+          "tick": 19
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          380,
+          379
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 76.3,
+        "attack": {
+          "reach": 8.68,
+          "tick": 1
+        },
+        "duration": 69,
+        "phase": 3.3,
+        "protected": 4,
+        "rise": 25.2,
+        "states": [
+          382
+        ],
+        "steer": 152.6
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 33.2,
+          "tick": 18
+        },
+        "duration": 60,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          383,
+          384,
+          385
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          369,
+          370
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 23.44,
+          "tick": 19
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          379
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 43.8,
+        "attack": {
+          "reach": 10.43,
+          "tick": 2
+        },
+        "duration": 69,
+        "phase": 33.4,
+        "protected": 3,
+        "rise": 0.0,
+        "states": [
+          381
+        ],
+        "steer": 78.3
+      }
+    },
+    "horizontal": [],
+    "hover": [],
+    "jump_rise": 28.97,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "4": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 2.73,
+          "tick": 28
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 8.3,
+        "states": [
+          396,
+          397,
+          394
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 9.06,
+          "tick": 16
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 10.9,
+        "states": [
+          371,
+          372,
+          354,
+          355
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 6.74,
+          "tick": 6
+        },
+        "duration": 46,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 13.3,
+        "states": [
+          384
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 20.9,
+        "attack": {
+          "reach": 18.82,
+          "tick": 22
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 45.5,
+        "states": [
+          389,
+          390,
+          391,
+          388
+        ],
+        "steer": 41.8
+      }
+    },
+    "air_states": [
+      341,
+      29
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          393,
+          394
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 9.06,
+          "tick": 16
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          353,
+          354,
+          355
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 12.1,
+          "tick": 21
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          383
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 37.0,
+        "attack": {
+          "reach": 18.82,
+          "tick": 22
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 45.5,
+        "shot": {
+          "kind": 50,
+          "tick": 57,
+          "vx": 4.0,
+          "vy": -0.0
+        },
+        "states": [
+          385,
+          390,
+          388
+        ],
+        "steer": 63.9
+      }
+    },
+    "horizontal": [],
+    "hover": [],
+    "jump_rise": 24.0,
+    "jumps": 6,
+    "partner": false,
+    "reflect": {}
+  },
+  "5": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 8.89,
+          "tick": 31
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 12.5,
+        "states": [
+          362,
+          363
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 46.3,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.0,
+        "shot": {
+          "kind": 100,
+          "tick": 22,
+          "vx": 1.49,
+          "vy": -1.4
+        },
+        "states": [
+          344,
+          345,
+          342,
+          343
+        ],
+        "steer": 73.4
+      },
+      "side": {
+        "advance": 12.9,
+        "attack": {
+          "reach": 19.78,
+          "tick": 15
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.0,
+        "states": [
+          353,
+          347
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 23.5,
+        "attack": {
+          "reach": 8.98,
+          "tick": 4
+        },
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 30.8,
+        "states": [
+          360
+        ],
+        "steer": 47.0
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 26.5,
+        "attack": {
+          "reach": 8.89,
+          "tick": 41
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 35.9,
+        "states": [
+          361,
+          362,
+          363
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 100,
+          "tick": 22,
+          "vx": 1.36,
+          "vy": -1.34
+        },
+        "states": [
+          341,
+          342,
+          343
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 15.1,
+        "attack": {
+          "reach": 19.78,
+          "tick": 15
+        },
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          347
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 97.5,
+        "attack": {
+          "reach": 13.2,
+          "tick": 4
+        },
+        "duration": 69,
+        "phase": 0.9,
+        "protected": 4,
+        "rise": 0.0,
+        "states": [
+          359
+        ],
+        "steer": 172.6
+      }
+    },
+    "horizontal": [],
+    "hover": [],
+    "jump_rise": 28.77,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "6": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.1,
+        "states": [
+          359
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 41,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.1,
+        "shot": {
+          "kind": 64,
+          "tick": 17,
+          "vx": 1.36,
+          "vy": 0.12
+        },
+        "states": [
+          347,
+          349,
+          346
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 45,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 11.1,
+        "shot": {
+          "kind": 60,
+          "tick": 26,
+          "vx": 3.1,
+          "vy": 0.0
+        },
+        "states": [
+          353,
+          350
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 36.6,
+        "attack": {
+          "reach": 17.49,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 46.9,
+        "states": [
+          357
+        ],
+        "steer": 73.2
+      }
+    },
+    "air_states": [
+      27
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 39,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          358
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 42,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 64,
+          "tick": 17,
+          "vx": 1.36,
+          "vy": 0.12
+        },
+        "states": [
+          344,
+          346
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 45,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 60,
+          "tick": 26,
+          "vx": 3.1,
+          "vy": 0.0
+        },
+        "states": [
+          350
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 22.08,
+          "tick": 7
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          356
+        ],
+        "steer": 0.0
+      }
+    },
+    "horizontal": [
+      10,
+      11,
+      19,
+      20
+    ],
+    "hover": [],
+    "jump_rise": 20.9,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "7": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 36,
+        "phase": 9.7,
+        "protected": 10,
+        "rise": 10.1,
+        "states": [
+          363
+        ],
+        "steer": 0.0,
+        "transform": true
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 41,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 13.2,
+        "shot": {
+          "kind": 79,
+          "tick": 10,
+          "vx": 2.83,
+          "vy": -2.83
+        },
+        "states": [
+          345,
+          348
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 14.88,
+          "tick": 21
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          352,
+          353,
+          354,
+          351
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 67.3,
+        "duration": 69,
+        "phase": 67.6,
+        "protected": 38,
+        "rise": 69.6,
+        "states": [
+          358,
+          359,
+          360
+        ],
+        "steer": 134.6
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 36,
+        "phase": 0.0,
+        "protected": 10,
+        "rise": 0.0,
+        "states": [
+          361
+        ],
+        "steer": 0.0,
+        "transform": true
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 47,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 79,
+          "tick": 10,
+          "vx": 4.0,
+          "vy": -0.0
+        },
+        "states": [
+          341,
+          344
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "attack": {
+          "reach": 14.8,
+          "tick": 21
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          349,
+          350,
+          351
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 45.0,
+        "duration": 69,
+        "phase": 40.0,
+        "protected": 38,
+        "rise": 43.2,
+        "states": [
+          355,
+          359,
+          360
+        ],
+        "steer": 87.0
+      }
+    },
+    "horizontal": [
+      9
+    ],
+    "hover": [],
+    "jump_rise": 38.0,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "8": {
+    "air": {
+      "down": {
+        "advance": 0.0,
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          372,
+          373,
+          375,
+          370
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 68,
+          "tick": 15,
+          "vx": 0.06,
+          "vy": 1.18
+        },
+        "states": [
+          352,
+          353,
+          354,
+          349,
+          350
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 49,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 16.7,
+        "shot": {
+          "kind": 66,
+          "tick": 19,
+          "vx": 1.97,
+          "vy": -1.54
+        },
+        "states": [
+          357
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 69,
+          "tick": 19,
+          "vx": 0.0,
+          "vy": 2.0
+        },
+        "states": [
+          362,
+          363
+        ],
+        "steer": 0.0
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 59,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          367,
+          368,
+          370
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 68,
+          "tick": 15,
+          "vx": 0.06,
+          "vy": 1.18
+        },
+        "states": [
+          348,
+          349,
+          350
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 66,
+          "tick": 19,
+          "vx": 2.0,
+          "vy": -0.13
+        },
+        "states": [
+          356
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 0.0,
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "shot": {
+          "kind": 69,
+          "tick": 19,
+          "vx": 0.0,
+          "vy": 2.0
+        },
+        "states": [
+          358,
+          359
+        ],
+        "steer": 0.0
+      }
+    },
+    "horizontal": [
+      16
+    ],
+    "hover": [],
+    "jump_rise": 47.9,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  },
+  "9": {
+    "air": {
+      "neutral": {
+        "advance": 0.0,
+        "duration": 64,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 20.6,
+        "states": [
+          367
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 30.3,
+        "attack": {
+          "reach": 7.74,
+          "tick": 31
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 9.2,
+        "states": [
+          357,
+          360,
+          358,
+          355
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 40.0,
+        "attack": {
+          "reach": 8.46,
+          "tick": 5
+        },
+        "duration": 69,
+        "phase": 3.0,
+        "protected": 1,
+        "rise": 29.0,
+        "states": [
+          363,
+          369,
+          370
+        ],
+        "steer": 80.0
+      }
+    },
+    "air_states": [
+      27,
+      32
+    ],
+    "ground": {
+      "down": {
+        "advance": 0.0,
+        "duration": 29,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          352
+        ],
+        "steer": 0.0
+      },
+      "neutral": {
+        "advance": 0.0,
+        "duration": 64,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 0.0,
+        "states": [
+          365
+        ],
+        "steer": 0.0
+      },
+      "side": {
+        "advance": 34.2,
+        "attack": {
+          "reach": 7.74,
+          "tick": 21
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 0,
+        "rise": 4.8,
+        "states": [
+          354,
+          360,
+          355
+        ],
+        "steer": 0.0
+      },
+      "up": {
+        "advance": 40.7,
+        "attack": {
+          "reach": 9.92,
+          "tick": 5
+        },
+        "duration": 69,
+        "phase": 0.0,
+        "protected": 1,
+        "rise": 36.8,
+        "states": [
+          361,
+          369,
+          370
+        ],
+        "steer": 81.4
+      }
+    },
+    "horizontal": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "hover": [
+      341
+    ],
+    "jump_rise": 33.22,
+    "jumps": 2,
+    "partner": false,
+    "reflect": {}
+  }
+}
