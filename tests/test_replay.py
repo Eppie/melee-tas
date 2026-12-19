@@ -11,11 +11,11 @@ import peppi_py
 
 from arena import Match
 from examples.slipstream.demo import INPUTS, MATCH
-from melee_sim import dtypes
+from melee_sim import Stage, dtypes
 import publish
 from replay import slp_writer as slp
 from theater import GrowingReplay
-from versus_playback import controller_inputs
+from versus_playback import cases, controller_inputs
 from viewer.records import records
 
 
@@ -72,6 +72,37 @@ class ReplayMetadata(unittest.TestCase):
     "Set TAS_CODES and run make setup to test raw SLP export",
 )
 class ReplayExport(unittest.TestCase):
+    def test_versus_camera_and_motion_words(self):
+        # No-resync Dolphin observations. Generate the full tape before
+        # slicing because port two continues the same RNG stream.
+        visibility = {
+            23: [(1, 206, 0), (1, 214, 1)],
+            25: [(0, 222, 0), (0, 301, 1)],
+            17: [(1, 5070, 0), (1, 5083, 0)],
+        }
+        words = {
+            12: [(1, 696, 0x80000000), (0, 2413, 0)],  # Confusion and Thunder
+            16: [(0, 2332, 1), (0, 3259, 0x625)],     # Dark Dive
+            29: [(0, 577, 0x4000), (1, 577, 0x960012)],  # Falcon Dive and Stone
+        }
+        for match in cases(193847, 12):
+            stage = int(Stage[match.stage])
+            samples = visibility.get(stage, []) + words.get(stage, [])
+            if not samples:
+                continue
+            with self.subTest(stage=stage), TemporaryDirectory() as tmp:
+                path = Path(tmp) / "actions.slp"
+                last = max(frame for _, frame, _ in samples)
+                tape = controller_inputs(match, 5600)[:last + 123]
+                publish.write(match, tape, path, no_contest=True)
+                ports = peppi_py.read_slippi(str(path)).frames.ports
+                for port, frame, expected in visibility.get(stage, []):
+                    flags = ports[port].leader.post.state_flags[4]
+                    self.assertEqual(flags[frame + 123].as_py() >> 7, expected)
+                for port, frame, expected in words.get(stage, []):
+                    bits = np.asarray(ports[port].leader.post.misc_as).view(np.uint32)
+                    self.assertEqual(bits[frame + 123], expected)
+
     def test_slipstream_post_frames_and_live_stream(self):
         rows = np.load(INPUTS, allow_pickle=False)
         with TemporaryDirectory() as temp:

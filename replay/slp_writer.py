@@ -328,13 +328,13 @@ class SlpWriter:
     if not post['present']:
       raise ValueError(f'Missing post-frame data at frame {frame}, port {index + 1}')
     ev = struct.pack(
-        '>BiBBBHfffffBBBBf5sfBHBBBffffffIHH',
+        '>BiBBBHfffffBBBBf5sIBHBBBffffffIHH',
         POST_FRAME, frame, index, follower,
         int(slot['char_id']), int(slot['action_id']),
         float(slot['pos_x']), float(slot['pos_y']), 1.0 if slot['facing'] else -1.0,
         float(slot['percent']), float(slot['shield_hp']),
         post['last_attack_landed'], post['combo_count'], post['last_hit_by'], slot['stocks'],
-        post['state_age'], post['state_flags'].tobytes(), post['hitstun'],
+        post['state_age'], post['state_flags'].tobytes(), post['misc_as'],
         not slot['on_ground'], post['ground_id'],
         slot['jumps_left'], post['l_cancel'], slot['hurtbox_state'],
         float(slot['speed_air_x_self']), float(slot['speed_y_self']),

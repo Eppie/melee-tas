@@ -3,7 +3,7 @@ export TAS_SIM := $(abspath $(TAS_SIM))
 export PY := $(CURDIR)/.venv/bin/python
 JOBS ?= 8
 SIM_URL := https://github.com/Eppie/melee-brute.git
-SIM_REV := f1a52a05c7993f2e4fb32751389e5dcbb3d9b8ce
+SIM_REV := 2928093aba3c44555e16bdfa274ea82ffe5b758b
 .DEFAULT_GOAL := build
 
 .PHONY: build check-simulator setup test film
