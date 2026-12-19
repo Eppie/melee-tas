@@ -92,6 +92,21 @@ inputs and recorded states, then replays with resync both disabled and enabled.
 You can compare an export to an earlier native recording with
 `./tas demo --compare /path/to/Slipstream.slp`.
 
+To compare the simulator with Dolphin on all 29 stages, use the same
+playback setup and `TAS_CODES`. Each run needs a new output directory.
+
+```sh
+./tas check-stages output/short --jobs 4
+./tas check-stages output/long --seed 740239 --frames 4800 --stocks 8 --jobs 4
+```
+
+Each pass shuffles the roster and plays a seeded sequence of controller
+inputs with resync disabled. Add `--stages 9 11` to either command to run
+only Onett and Rainbow Cruise with the same matchups and inputs. Each stage
+gets its own directory with the replays and a playback log. The command
+exits with an error if any comparison fails. See the
+[coverage and limitations](RELEASE.md#versus-stages).
+
 The Slipstream camera also needs local Ishiiruka CMake objects, software OpenGL,
 FFmpeg, a C++17 compiler and libpng headers. The camera builder links a separate
 executable from those objects. It leaves the emulator checkout alone.

@@ -20,6 +20,7 @@ fi
 case "${1:-}" in
     demo) shift; exec "$root/.venv/bin/python" "$root/examples/slipstream/demo.py" "$@" ;;
     generate) shift; exec "$root/.venv/bin/python" -u "$root/showmatch/showmatch.py" "$@" ;;
+    check-stages) shift; exec "$root/.venv/bin/python" -u "$root/tests/versus_playback.py" "$@" ;;
     test) shift; exec "$root/.venv/bin/python" -m unittest discover -s "$root/tests" "$@" ;;
-    *) echo 'Usage: ./tas demo [--help] | generate [--help] | test' ;;
+    *) echo 'Usage: ./tas demo [--help] | generate [--help] | test | check-stages [--help]' ;;
 esac
