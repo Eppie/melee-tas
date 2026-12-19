@@ -1,6 +1,5 @@
 /* Proposal targets in world coordinates. Use the current sample every
    tick. No candidate is credited until a real collision in the rollout. */
-#include "shelves.h"
 
 static float nearest_shelf(const Shelf *shelves, int n, float x, float y,
                            float margin) {
@@ -51,7 +50,7 @@ static float landing_target(const Sample *s, float x, float y, float margin) {
       }
     }
     return 0;
-  default: /* Final Destination has no platforms. */
+  default: /* Local support is already at y=0 for live floors. */
     return 0;
   }
 }

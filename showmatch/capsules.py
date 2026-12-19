@@ -19,9 +19,19 @@ def reader():
     for read in (library.tas_distances, library.tas_surfaces, library.tas_reach, library.tas_pending):
         read.argtypes = (ct.c_void_p, ct.c_int, ct.c_void_p)
         read.restype = ct.c_int
-    library.tas_landings.argtypes = (ct.c_void_p,)
-    library.tas_landings.restype = ct.c_uint
+    library.tas_observe.argtypes = (ct.c_void_p, ct.c_void_p, ct.c_void_p)
+    library.tas_observe.restype = ct.c_uint
+    library.tas_blast_zones.argtypes = (ct.c_void_p, ct.c_void_p)
+    library.tas_blast_zones.restype = ct.c_int
     return library
+
+
+def blast_zones(e):
+    """Return the left, right, upper and lower blast lines in world coordinates."""
+    zones = np.empty(4, np.float32)
+    if reader().tas_blast_zones(e.main._handle, zones.ctypes.data):
+        raise RuntimeError("Could not read blast zones")
+    return zones
 
 
 def pending(e, victim):

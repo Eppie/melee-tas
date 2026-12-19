@@ -51,9 +51,26 @@ NAMES.update(
         "random": None,
     }
 )
-# Preserve the original seeded tournament draw. Big Blue is opt-in.
-TOURNAMENT_STAGES = tuple(sorted(s.name for s in Stage if s != Stage.BIG_BLUE))
+# This order is part of the seeded draw used by existing archives.
+TOURNAMENT_STAGES = (
+    "BATTLEFIELD", "DREAM_LAND_N64", "FINAL_DESTINATION",
+    "FOUNTAIN_OF_DREAMS", "POKEMON_STADIUM", "YOSHIS_STORY",
+)
+VERSUS_STAGES = tuple(s.name for s in Stage)
+STAGE_NAMES = {s: s.name.replace("_", " ").title() for s in Stage}
+STAGE_NAMES.update({
+    Stage.FOUNTAIN_OF_DREAMS: "Fountain of Dreams",
+    Stage.POKEMON_STADIUM: "Pokémon Stadium",
+    Stage.PEACHS_CASTLE: "Princess Peach's Castle",
+    Stage.YOSHIS_STORY: "Yoshi's Story",
+    Stage.YOSHIS_ISLAND: "Yoshi's Island",
+    Stage.MUSHROOM_KINGDOM_II: "Mushroom Kingdom II",
+    Stage.POKE_FLOATS: "Poké Floats",
+    Stage.YOSHIS_ISLAND_N64: "Yoshi's Island N64",
+})
 STAGES = {compact(s.name): s.name for s in Stage}
+STAGES.update({compact(label): s.name for s, label in STAGE_NAMES.items()})
+STAGES.update({str(int(s)): s.name for s in Stage})
 STAGES.update(
     {
         "fod": "FOUNTAIN_OF_DREAMS",
@@ -69,7 +86,18 @@ STAGES.update(
         "bf": "BATTLEFIELD",
         "fd": "FINAL_DESTINATION",
         "final": "FINAL_DESTINATION",
+        "peachcastle": "PEACHS_CASTLE",
+        "temple": "HYRULE_TEMPLE",
+        "mushroomkingdom1": "MUSHROOM_KINGDOM",
+        "mushroomkingdomi": "MUSHROOM_KINGDOM",
+        "mushroomkingdom2": "MUSHROOM_KINGDOM_II",
+        "yoshisisland64": "YOSHIS_ISLAND_N64",
+        "yoshis64": "YOSHIS_ISLAND_N64",
+        "kongojungle64": "KONGO_JUNGLE_N64",
+        "kongo64": "KONGO_JUNGLE_N64",
+        "dreamland64": "DREAM_LAND_N64",
         "random": "random",
+        "randomall": "random-all",
     }
 )
 
@@ -87,11 +115,12 @@ def fighter(arg):
 
 def stage(arg):
     try:
-        return STAGES[compact(arg)]
+        name = compact(arg)
+        return STAGES[arg.strip() if name.isdigit() else name]
     except KeyError as ex:
         raise argparse.ArgumentTypeError(
-            f"Unknown stage {arg!r}. Try fountain, stadium, "
-            "yoshis, dreamland, battlefield, bigblue, fd or random"
+            f"Unknown stage {arg!r}. Use a Versus stage name or Slippi ID, "
+            "random, or random-all. See --help for the full list."
         ) from ex
 
 
@@ -115,6 +144,8 @@ def resolve(pair, arena, seed):
     chars = tuple(rng.choice(sorted(DISPLAY)) if c is None else c for c in pair)
     if arena == "random":
         arena = rng.choice(TOURNAMENT_STAGES)
+    elif arena == "random-all":
+        arena = rng.choice(VERSUS_STAGES)
     if arena is None:
         arena = "POKEMON_STADIUM" if set(chars) == {14, 25} else "FOUNTAIN_OF_DREAMS"
     return chars, arena

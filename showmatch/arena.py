@@ -32,7 +32,8 @@ def sample_dtype(players):
         *ports("p", dtypes.gamestate_player_dtype()),
         *ports("h", HIT),
         # Only Fountain has two moving side platforms. The same bytes
-        # carry the observed center of Randall on Yoshi's Story.
+        # carry Randall on Yoshi's Story or one live floor height per port
+        # on the extra Versus stages in singles.
         (("cloud_x", "left"), "<f4"),
         (("cloud_y", "right"), "<f4"),
         ("frame", "<i4"),
@@ -53,6 +54,8 @@ SAMPLE_FORMAT = 2
 SAMPLE = sample_dtype(2)
 PTR, INT = ct.c_void_p, ct.c_int
 lib = ct.CDLL(os.environ.get("TAS_ENGINE", str(HERE / "engine.so")))
+lib.initial_floors.argtypes = [PTR, PTR, PTR]
+lib.initial_floors.restype = None
 lib.advance.argtypes = [PTR, INT, PTR, PTR, PTR, PTR, INT, PTR]
 SCRIPT = np.dtype(
     [("seed", "<u4"), ("style", "<i2"), ("attack", "<i2"), ("objective", "<i2"), ("delay", "<i2")]
@@ -188,8 +191,8 @@ class Engine:
         batches = (PTR * threads)(*(env()._handle.value for _ in range(threads)))
         from capsules import reader
 
-        self._landings = reader().tas_landings if self.num_players == 2 else None
-        self.workers = lib.create_workers(batches, threads, self._landings)
+        self._observe = reader().tas_observe if self.num_players == 2 else None
+        self.workers = lib.create_workers(batches, threads, self._observe)
         if not self.workers:
             raise RuntimeError("Could not initialize search workers")
         self.close = weakref.finalize(self, _close_workers, self.workers, threads, self.envs)
@@ -223,6 +226,8 @@ class Engine:
         if cur["stage_id"] == sim.Stage.YOSHIS_STORY and cur["stage"]["randall"]["exists"]:
             self.last.cloud_x[0] = cur["stage"]["randall"]["x"]
             self.last.cloud_y[0] = cur["stage"]["randall"]["y"]
+        if self.num_players == 2:
+            lib.initial_floors(self.main._handle, self._observe, self.last.ctypes.data)
         self._owner = object()
         self._start = self.checkpoint()
 
@@ -239,6 +244,8 @@ class Engine:
             raise ValueError("Mismatched player count in saved match")
         self.main.restore(0, buf)
         self.last = obs.copy()
+        if self.num_players == 2:
+            lib.initial_floors(self.main._handle, self._observe, self.last.ctypes.data)
         self._owner = object()
         self._start = None
 
@@ -270,7 +277,7 @@ class Engine:
             self.hits.ctypes.data,
             self.last.ctypes.data,
             self.num_players,
-            self._landings,
+            self._observe,
         )
         if used < 0:
             raise RuntimeError("Could not advance the main match")

@@ -55,7 +55,10 @@ stage_name = roster.stage
 
 
 def parse(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
+    stages = ", ".join(f"{int(s)} {name}" for s, name in roster.STAGE_NAMES.items())
+    p = argparse.ArgumentParser(
+        description=__doc__, epilog="Versus stages by Slippi ID — " + stages
+    )
     p.add_argument("--seed", type=seed_number, help="32-bit game and search seed, random if omitted")
     p.add_argument(
         "--budget",
@@ -80,7 +83,8 @@ def parse(argv=None):
         "--stage",
         type=stage_name,
         metavar="STAGE",
-        help="fountain, stadium, battlefield, dreamland, yoshis, bigblue, fd, random",
+        help="Stage name or Slippi ID. Use random for the six tournament stages "
+             "or random-all for all 29 Versus stages.",
     )
     p.add_argument(
         "--frozen-stadium", action="store_true", help="keep the base layout on --stage stadium"

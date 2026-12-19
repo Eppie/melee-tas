@@ -13,7 +13,7 @@ PROBE_INCLUDE = $(SIM)/src/api.c $(SIM)/src/runtime/batch.c $(SIM)/src/melee/lb/
                 $(shell find $(SIM)/src -name '*.h')
 ifneq (,$(filter %tas-probes.so,$(MAKECMDGOALS)))
 tas-probes.so: $(LIB)/libmelee_core.so $(LIB)/compile-flags.stamp
-tas-probes.so: $(PROBE_SRC) $(PROBE_INCLUDE) Makefile
+tas-probes.so: $(PROBE_SRC) $(PROBE_INCLUDE) support.h Makefile
 	clang-20 $$(cut -d '|' -f1 $(filter %compile-flags.stamp,$^)) -std=gnu11 \
 		-ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,-z,defs -fvisibility=hidden \
 		-ffp-contract=off -O3 -march=native -UMSL_CORE_SHARED -w -fPIC -shared \

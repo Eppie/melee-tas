@@ -1,6 +1,8 @@
 /* Batched rollouts of controller inputs. All simulation, checkpointing and
    rollback go through the public simulator API. */
 #include "api.h"
+#include "support.h"
+#include "shelves.h"
 #include <math.h>
 #include <omp.h>
 #include <stdint.h>
@@ -58,14 +60,33 @@ static inline void triggers(int count, const MslInput *input,
 /* Two low bits identify star items. The next two bits per player
    preserve the recording hook's result at the end of this frame. */
 enum { STAR_MASK = 3 };
-typedef unsigned (*LandingReader)(MslBatch *);
+
 static inline int lcancel(const Sample *s, int port) {
   return (s->status >> (2 + 2 * port)) & 3;
 }
 
+static unsigned observe(MslBatch *game, StageReader read, Sample *sample,
+                        Support floors[2]) {
+  if (!stage_targets[sample->stage_id].live_floors)
+    return read(game, sample->p, NULL);
+  unsigned result = read(game, sample->p, floors);
+  // These stages have neither Fountain lifts nor Randall. Reuse the two
+  // sample fields for the current support height under each fighter.
+  sample->left = floors[0].height;
+  sample->right = floors[1].height;
+  return result;
+}
+
+void initial_floors(MslBatch *game, StageReader read, Sample *sample) {
+  Support floors[2];
+  if (stage_targets[sample->stage_id].live_floors)
+    observe(game, read, sample, floors);
+}
+
 static void take(Sample *out, const MslObservation *s, MslTerminal end,
                  const MslDamageHit *hits, const Sample *prev,
-                 const MslInput *input, unsigned landings) {
+                 const MslInput *input, MslBatch *game, StageReader read,
+                 Support floors[2]) {
   triggers(2, input, prev->trigger, prev->since_trigger, out->trigger,
            out->since_trigger);
   memcpy(out->p, s->slots, sizeof(out->p));
@@ -81,7 +102,7 @@ static void take(Sample *out, const MslObservation *s, MslTerminal end,
   out->stage_id = (uint8_t)s->stage_id;
   out->stadium_phase = s->stage.stadium_phase;
   out->stadium_type = s->stage.stadium_type;
-  out->status = (uint8_t)(landings << 2);
+  out->status = (uint8_t)(observe(game, read, out, floors) << 2);
   if (hits[0].kind==2 || hits[1].kind==2) {
     /* Distinguish Yoshi Bomb stars from the throw on hit. The hit record
        does not contain an item ID. Use the projection only when unambiguous. */
@@ -161,9 +182,10 @@ static int multi_line(MslBatch *game, int players, int length,
 }
 
 int advance(MslBatch *game, int length, const MslInput *tape, void *output,
-            MslDamageHit *hits, const void *start, int players, LandingReader read) {
+            MslDamageHit *hits, const void *start, int players, StageReader read) {
   if (players != 2)
     return multi_line(game, players, length, tape, output, hits, start, 0, 0, 0);
+  Support floors[2];
   Sample *out = output;
   const Sample *prev = start;
   MslObservation s;
@@ -171,7 +193,7 @@ int advance(MslBatch *game, int length, const MslInput *tape, void *output,
   for (int t = 0; t < length; t++) {
     if (msl_batch_step(game, tape + t, &s, &end))
       return -1;
-    take(out + t, &s, end, hits, prev, tape + t, read(game));
+    take(out + t, &s, end, hits, prev, tape + t, game, read, floors);
     prev = out + t;
     if (end.done)
       return t + 1;
@@ -179,18 +201,21 @@ int advance(MslBatch *game, int length, const MslInput *tape, void *output,
   return length;
 }
 
-// Horizontal targeting distances on the six supported stages. The actual
-// collision, wall and platform tests always run against the live stage.
 static float main_edge(const Sample *s) {
-  switch (s->stage_id) {
-  case MSL_STAGE_POKEMON_STADIUM: return 87.75f;
-  case MSL_STAGE_BIG_BLUE: return 66.0f; // Opening Falcon Flyer
-  case MSL_STAGE_BATTLEFIELD: return 68.4f;
-  case MSL_STAGE_FINAL_DESTINATION: return 85.5657f;
-  case MSL_STAGE_YOSHIS_STORY: return 56.0f;
-  case MSL_STAGE_DREAM_LAND_N64: return 77.2713f;
-  default: return 63.35f;
+  float edge = stage_targets[s->stage_id].edge;
+  return edge > 0 ? edge : stage_targets[MSL_STAGE_FOUNTAIN_OF_DREAMS].edge;
+}
+
+// Keep both fighters in the same coordinate system for each decision.
+// Only the pilot sees this local origin. Recorded positions stay in world space.
+static float local_pair(const Sample *s, int j, const Support *floor, Fighter pair[2]) {
+  float center = (floor->left + floor->right) * 0.5f;
+  for (int i = 0; i < 2; ++i) {
+    pair[i] = s->p[j ^ i];
+    pair[i].pos_x -= center;
+    pair[i].pos_y -= floor->height;
   }
+  return (floor->right - floor->left) * 0.5f;
 }
 
 #include "controls.h"
@@ -202,7 +227,7 @@ static float main_edge(const Sample *s) {
 typedef struct {
   MslBatch *batch;
   MslBrute *brute;
-  LandingReader landings;
+  StageReader read;
   void *checkpoint;
   size_t bytes;
 } Worker;
@@ -218,14 +243,14 @@ void destroy_workers(Worker *workers, int threads) {
   free(workers);
 }
 
-Worker *create_workers(MslBatch **batches, int threads, LandingReader read) {
+Worker *create_workers(MslBatch **batches, int threads, StageReader read) {
   Worker *workers = calloc((size_t)threads, sizeof(*workers));
   if (!workers)
     return NULL;
   for (int i = 0; i < threads; i++) {
     Worker *w = workers + i;
     w->batch = batches[i];
-    w->landings = read;
+    w->read = read;
     MslResult status = msl_brute_create(w->batch, 0, 1, &w->brute);
     if (status == MSL_OK)
       continue;
@@ -271,6 +296,11 @@ int roll_observed(const MslBatch *root, Worker *workers, int threads, int n, int
     MslTerminal end;
     failed |= msl_batch_record_damage_hits(b, hits);
     failed |= import_root(w, root);
+    Support initial[2] = {0};
+    const Sample *source = start;
+    int local = players == 2 && stage_targets[source->stage_id].live_floors;
+    if (!failed && scripts && local)
+      w->read(b, source->p, initial);
 #pragma omp for schedule(dynamic, 2)
     for (int i = 0; i < n; i++) {
       if (failed || (!first && rollback(w))) {
@@ -290,10 +320,14 @@ int roll_observed(const MslBatch *root, Worker *workers, int threads, int n, int
       Sample last = *(const Sample *)start;
       int64_t tracked = spawn;
       Pilot pilots[2];
+      Support floors[2] = {initial[0], initial[1]};
       if (scripts)
         for (int j = 0; j < 2; j++) {
-          prepare(&pilots[j], scripts[2 * i + j], &last.p[j], &last.p[1 - j],
-                  &last);
+          Fighter pair[2];
+          int supported = local && floors[j].right > floors[j].left;
+          float edge = supported ? local_pair(&last, j, &floors[j], pair) : main_edge(&last);
+          prepare(&pilots[j], scripts[2 * i + j], supported ? pair : &last.p[j],
+                  supported ? pair + 1 : &last.p[1 - j], &last, edge);
           pilots[j].launch_di = launch_di;
         }
       int k = 0, frozen = 0;
@@ -313,8 +347,14 @@ int roll_observed(const MslBatch *root, Worker *workers, int threads, int n, int
               pilots[j].prev = line[t].players[j];
               continue;
             }
-            line[t].players[j] =
-                react(&pilots[j], &last.p[j], &last.p[1 - j], t);
+            if (local && floors[j].right > floors[j].left) {
+              Fighter pair[2];
+              pilots[j].edge = local_pair(&last, j, &floors[j], pair);
+              line[t].players[j] = react(&pilots[j], pair, pair + 1, t);
+            } else {
+              pilots[j].edge = main_edge(&last);
+              line[t].players[j] = react(&pilots[j], &last.p[j], &last.p[1 - j], t);
+            }
           }
         /* PPC drift is indexed by aerial motion frames. A hit on shield
            also suspends movement. Materialize every real controller row. */
@@ -340,7 +380,7 @@ int roll_observed(const MslBatch *root, Worker *workers, int threads, int n, int
             finish |= yoshi_block(&s.slots[j], &last.p[j],
                                   &s.slots[1-j], &last.p[1-j]);
         }
-        take(&last, &s, end, hits, &last, line + t, w->landings(b));
+        take(&last, &s, end, hits, &last, line + t, b, w->read, floors);
         if (flight) {
           MslItem item = track_item(&s,item_type,&tracked);
           if (t >= skip)

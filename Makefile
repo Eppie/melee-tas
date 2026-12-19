@@ -3,7 +3,7 @@ export TAS_SIM := $(abspath $(TAS_SIM))
 export PY := $(CURDIR)/.venv/bin/python
 JOBS ?= 8
 SIM_URL := https://github.com/Eppie/melee-brute.git
-SIM_REV := d45a95e33072b7a4b0f8b0958e1d54b5cacf17c5
+SIM_REV := 735020d5cd00929a761e23332de3d3de3a20ce05
 .DEFAULT_GOAL := build
 
 .PHONY: build check-simulator setup test film
@@ -22,8 +22,8 @@ check-simulator:
 		test "$$(git -C "$(TAS_SIM)" rev-parse HEAD)" = "$(SIM_REV)" || \
 			{ echo "Move the existing simulator directory aside or set TAS_SIM to another checkout." >&2; exit 1; }; \
 	fi
-	@test -f "$(TAS_SIM)/src/melee/gr/grbigblue.c" && grep -q BIG_BLUE "$(TAS_SIM)/melee_sim/config.py" || \
-		(echo "Set TAS_SIM to a compatible TAS simulator checkout. See README.md." >&2; exit 1)
+	@test -f "$(TAS_SIM)/src/melee/gr/grcorneria.c" && grep -q KONGO_JUNGLE_N64 "$(TAS_SIM)/melee_sim/config.py" || \
+		(echo "Set TAS_SIM to the TAS simulator with all 29 Versus stages. See README.md." >&2; exit 1)
 
 build: check-simulator
 	uv sync --locked --python 3.12 --inexact

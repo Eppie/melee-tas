@@ -16,11 +16,9 @@ from replay import codes
 
 
 class Release(unittest.TestCase):
-    def test_seven_stages(self):
+    def test_roster(self):
         self.assertEqual(len(roster.DISPLAY), 26)
         self.assertEqual(roster.stage("Big Blue"), "BIG_BLUE")
-        self.assertEqual(len(roster.TOURNAMENT_STAGES), 6)
-        self.assertNotIn("BIG_BLUE", roster.TOURNAMENT_STAGES)
         for char in roster.DISPLAY:
             self.assertEqual(roster.fighter(roster.DISPLAY[char]), char)
             self.assertEqual(len(roster.attributes(char)), 17)

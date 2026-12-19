@@ -96,8 +96,7 @@ typedef struct {
 static void prepare_rescue(Pilot *b, const Fighter *p);
 
 static void prepare(Pilot *b, Script s, const Fighter *p, const Fighter *v,
-                    const Sample *world) {
-  float edge = main_edge(world);
+                    const Sample *world, float edge) {
   *b = (Pilot){.r = s.seed | 1u,
                .world = world,
                .mode = s.objective,
