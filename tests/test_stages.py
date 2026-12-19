@@ -1,0 +1,94 @@
+"""Stage selection, steering and rollout replay on the TAS simulator."""
+
+import argparse
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+
+import capsules
+import geometry
+from arena import Engine, Match, blank
+from melee_sim import Stage
+import proposals
+import publish
+import roster
+
+
+class StageSelection(unittest.TestCase):
+    def test_all_stage_names_and_slippi_ids(self):
+        self.assertEqual({int(s) for s in Stage}, {*range(2, 21), *range(22, 26), *range(27, 33)})
+        self.assertEqual(set(geometry.STAGES), set(Stage))
+        for stage in Stage:
+            for spelling in (stage.name, roster.STAGE_NAMES[stage], str(int(stage))):
+                self.assertEqual(roster.stage(spelling), stage.name)
+        for invalid in ("-4", "2.0", "21", "26", "33", "unknown", ""):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                roster.stage(invalid)
+
+    def test_aliases_and_seeded_draw(self):
+        self.assertEqual(roster.stage("yoshis"), "YOSHIS_STORY")
+        self.assertEqual(roster.stage("Yoshi’s Island"), "YOSHIS_ISLAND")
+        self.assertEqual(roster.stage("Yoshi's Island 64"), "YOSHIS_ISLAND_N64")
+        self.assertEqual(roster.stage("Kongo Jungle"), "KONGO_JUNGLE")
+        self.assertEqual(roster.stage("Kongo Jungle 64"), "KONGO_JUNGLE_N64")
+        self.assertEqual(roster.stage("Poké Floats"), "POKE_FLOATS")
+        self.assertEqual(roster.stage("Temple"), "HYRULE_TEMPLE")
+        self.assertEqual(roster.stage("Mushroom Kingdom 2"), "MUSHROOM_KINGDOM_II")
+        self.assertEqual(roster.resolve((None, None), "random", 671513), ((2, 18), "YOSHIS_STORY"))
+        self.assertEqual(roster.resolve((None, None), "random", 0), ((23, 5), "POKEMON_STADIUM"))
+        self.assertEqual(roster.TOURNAMENT_STAGES, (
+            "BATTLEFIELD", "DREAM_LAND_N64", "FINAL_DESTINATION",
+            "FOUNTAIN_OF_DREAMS", "POKEMON_STADIUM", "YOSHIS_STORY",
+        ))
+        draw = {roster.resolve((1, 18), roster.stage("random-all"), i)[1] for i in range(512)}
+        self.assertEqual(draw, set(roster.VERSUS_STAGES))
+
+    def test_worker_targets_match_python(self):
+        header = Path(geometry.__file__).with_name("shelves.h")
+        self.assertEqual(header.read_text(), geometry.targets_header())
+
+
+@unittest.skipUnless(
+    (Path(os.environ.get("MSL_DATA_DIR", "data")) / "raw/GrCn.dat").is_file(),
+    "Run make setup to test the Versus archives",
+)
+class StageRollouts(unittest.TestCase):
+    def test_all_stage_openings(self):
+        # Exercise the same scripts as the generator. Replay the actual pads
+        # after rollback so any worker-only changes to game state fail here.
+        with TemporaryDirectory() as tmp:
+            for stage in Stage:
+                with self.subTest(stage=stage.name):
+                    match = Match(671513, roster.stage(stage.name), (1, 18))
+                    with Engine(match, threads=2) as e:
+                        countdown = blank(123)
+                        e.advance(countdown)
+                        checkpoint = e.checkpoint()
+                        layout = geometry.layout(e.now)
+                        if layout.live_floors:
+                            np.testing.assert_allclose(
+                                capsules.blast_zones(e),
+                                [layout.left_side, layout.side, layout.top, layout.bottom],
+                                atol=0.01, rtol=0,
+                            )
+                            for j, floor in enumerate((e.now.left, e.now.right)):
+                                p = e.last.p[0, j]
+                                self.assertAlmostEqual(float(p.pos_y), float(floor), delta=0.05)
+                                self.assertEqual(geometry.below(e.now, p.pos_x, p.pos_y), floor)
+                        pads = blank(6, 90)
+                        scripts = proposals.propose(np.random.default_rng(47), len(pads))
+                        scripts.objective[3:] = proposals.RECOVER
+                        trace, counts = e.run(pads, scripts=scripts)
+                        self.assertTrue(np.all(counts == 90))
+                        for i in (0, 4):
+                            e.rollback(checkpoint)
+                            played = e.advance(pads[i])
+                            self.assertEqual(played.tobytes(), trace[i].tobytes())
+                    if os.environ.get("TAS_CODES"):
+                        tape = np.concatenate([countdown, pads[0]])
+                        out = Path(tmp) / f"{stage.name}.slp"
+                        publish.write(match, tape, out, no_contest=True)
+                        publish.check_inputs(match, tape, out)
