@@ -475,3 +475,47 @@ def check_split(library, seeds):
     if overlap:
         raise ValueError(f"Pattern training and evaluation share seeds {sorted(overlap)}")
     return source
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("games", type=Path, nargs="+")
+    p.add_argument("--regroup", action="store_true", help="use saved *-study.json files as inputs")
+    p.add_argument("--out", type=Path, default=HERE / "measurements" / "boundaries")
+    p.add_argument("--windows", type=int, default=50)
+    p.add_argument("--quota", type=int, default=70)
+    p.add_argument("--threads", type=int, default=12)
+    p.add_argument("--seed", type=int, default=508132)
+    a = p.parse_args()
+    from showmatch import destination, save_json
+
+    out = destination(a.out)
+    studies = []
+    for k, folder in enumerate(a.games):
+        study = (
+            json.loads(folder.read_text())
+            if a.regroup
+            else mine(
+                folder, np.random.default_rng([a.seed, k]), a.threads, windows=a.windows, quota=a.quota
+            )
+        )
+        print(k, folder, study["counts"])
+        save_json(out / f"{k:02}-study.json", study)
+        studies.append(study)
+    library = group(studies)
+    save_json(out / "patterns.json", library)
+    save_json(
+        out / "patterns.sources.json",
+        dict(
+            sha256=hashlib.sha256((out / "patterns.json").read_bytes()).hexdigest(),
+            seeds=sorted({study["seed"] for study in studies}),
+        ),
+    )
+    save_json(
+        out / "totals.json", dict(sum((Counter(study["counts"]) for study in studies), Counter()))
+    )
+    print("Recurrent groups", list(library["patterns"]))
+
+
+if __name__ == "__main__":
+    main()
