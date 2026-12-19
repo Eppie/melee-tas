@@ -6,9 +6,9 @@ simulator evaluates both controllers. The camera and Dolphin playback tools
 are optional.
 
 The generator supports all 26 fighters on the six tournament stages and Big
-Blue. The simulator also has [experimental work on the other 22 Versus
-stages](RELEASE.md#versus-stages). Those stages still need testing and
-integration before they can be selected here.
+Blue. The [experimental simulator](RELEASE.md#versus-stages) has passed
+stage checks on all 29 Versus stages. The other 22 stages still need
+generator integration before they can be selected here.
 
 [The simulator fork](https://github.com/Eppie/melee-brute/tree/tas) provides
 the gameplay code, checkpoints and replay hooks. Setup downloads the tested

@@ -23,14 +23,14 @@ has implementations for all 29 stages. Its Big Blue code and data loader
 differ from the pinned version. Keep this branch in a separate checkout
 while testing.
 
-The [stage check](https://github.com/Eppie/melee-brute/blob/versus-stages/tools/validation/versus_stages.py)
-runs Fox versus Marth for 28,680 steps with randomized inputs and repeated
-copy and restore checks. Brinstar, Mute City and Venom have crashed in
-testing. Mute City has also completed a run after a clean build.
+All 29 stages passed the simulator’s [stage checks](https://github.com/Eppie/melee-brute/tree/versus-stages#what-the-stage-checks-cover),
+including 28,680 randomized steps per stage with repeated copies and
+restores. In a separate two-seed Fox and Marth comparison, the tested
+fighter, item and random state matched Slippi Dolphin on every stage.
 
-Before enabling each additional stage, compare moving platforms, hazards
-and random state with Dolphin. Test reset, copy, save and restore, then
-check targeting, recovery and replay export in the generator.
+Before enabling the additional stages here, reconcile the simulator versions
+and check targeting, recovery and replay export in the generator. The seeded
+six-stage draw stays unchanged.
 
 ## Playback and filming
 
