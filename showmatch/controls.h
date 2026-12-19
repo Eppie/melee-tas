@@ -452,6 +452,35 @@ static Pad pilot(Pilot *b, const Fighter *p, const Fighter *v, int tick) {
   }
   if ((p->char_id == 1 || p->char_id == 22) && between(a, 360, 369) && b->timer % 2 == 0)
     return (Pad){.buttons = 1024, .main_x = (int8_t)b->jump_x};
+  // On split floors some approaches need a running jump before either
+  // player is in reach. Try crossing early, jumping at the lip or dropping
+  // through an upper platform. Keep the other pilots for defensive routes.
+  if (stage_targets[b->world->stage_id].live_floors &&
+      (b->mode == GENERIC || b->mode == CHASE) && b->drift < 5 &&
+      v->action_id > 13 && (fabsf(dx) > 25 || fabsf(dy) > 19)) {
+    int lip = b->edge - x * toward < 4 + b->dash;
+    int climb = dy > 16 && (fabsf(dx) < 60 || b->drift == 0);
+    if (p->on_ground && free_floor(a)) {
+      if (dy < -16 && fabsf(dx) < 38 && b->drift == 1 && tick % 7 == 0)
+        return stick(0, -80);
+      Pad run = stick(toward * 80, 0);
+      if (tick >= b->wait && (climb || (lip && dy > -18) ||
+          (b->drift == 2 && tick % 30 == b->dash)))
+        run.buttons = 1024;
+      return run;
+    }
+    if (a == 24)
+      return (Pad){.buttons = 1024, .main_x = toward * 80};
+    if (free_air(a) && y >= -8 && (x * toward < b->edge + 8 || dy < -10)) {
+      Pad air = stick(toward * 80, 0);
+      if (p->jumps_left && climb && p->speed_y_self < 0.4f &&
+          !(b->prev.buttons & 1024))
+        air.buttons = 1024;
+      if (dy < -21 && p->speed_y_self < 0 && !side && b->drift < 2)
+        air = stick(0, -80);
+      return air;
+    }
+  }
   if (p->on_ground) {
     b->ledge = 0;
     int free = free_floor(a);

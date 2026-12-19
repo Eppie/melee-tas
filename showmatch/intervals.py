@@ -202,7 +202,13 @@ def staging(e, rng, node, n=768, limit=5, callback=False):
     z = ev.measure(e.last, o, c)
     p = o.p[:, :, j]
     a = p.action_id
-    ready = (p.on_ground[:, -1] > 0) | ((abs(p.pos_x[:, -1]) < layout(e.now).edge - 1.35) & (p.pos_y[:, -1] > -3))
+    stage = layout(e.now)
+    height = p.pos_y[:, -1]
+    if stage.live_floors:
+        height = height - (o.left if j == 0 else o.right)[:, -1]
+    ready = (p.on_ground[:, -1] > 0) | (
+        (abs(p.pos_x[:, -1]) < stage.edge - 1.35) & (height > -3)
+    )
     valid = (c == t) & (z.death_at.sum(1) == 0) & (z.miss.sum(1) == 0) & ready
     if not valid.any():
         return []
@@ -238,7 +244,7 @@ def staging(e, rng, node, n=768, limit=5, callback=False):
         + 0.8 * z.whiff[:, j]
         + np.maximum(ledge - 1, 0) * 3
     )
-    grade -= 0.065 * abs(p.pos_x[:, -1]) + 0.06 * abs(p.pos_y[:, -1] - 28)
+    grade -= 0.065 * abs(p.pos_x[:, -1]) + 0.06 * abs(height - 28)
     grade += 0.012 * z.travel[:, j] + rng.random(n) * 0.18
     if node.end.p[j].char_id in (14,25):
         direct=((a[:,1:]==43)&np.isin(a[:,:-1],[27,28])&

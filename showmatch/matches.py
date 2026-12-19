@@ -347,6 +347,7 @@ class Director:
         width = budget.width
         theme = scene.theme
         prefix = scene.start
+        terrain = layout(prefix.end).live_floors
         if self.planner:
             self.planner.begin(self, scene)
         if branch is not None and branch is not prefix:
@@ -550,7 +551,9 @@ class Director:
                     ):
                         book.add(line)
                         candidates.append((score, line))
-            if not candidates and self.planner and not any(row[3] >= 0.50 for row in choices):
+            if not candidates and (self.planner or terrain) and not any(
+                row[3] >= 0.50 for row in choices
+            ):
                 # Long knockback on a large stage can leave *both*
                 # players a full recovery away from the next contact.
                 # Extend only a stranded frontier. Never turn a victim's
@@ -605,12 +608,15 @@ class Director:
         e = self.e
         node.restore(e)
         size = 384 if urgency else min(2048, max(1152, self.budget.batch * 2))
+        if not self.planner:
+            size = min(size, max(192, self.budget.batch))
         before = e.roll_ns
         d, o, c, scripts = play(e, self.rng, size, 198, chase=True, node=node)
         z = ev.measure(e.last, o, c, threads=e.threads)
         aim = scene.aim(node, depth)
         selected, val, focus, ok = shortlist(
-            node, aim, o, c, z, cap=12, adjust=self.planner.balance, details=True
+            node, aim, o, c, z, cap=12,
+            adjust=self.planner.balance if self.planner else None, details=True
         )
         # Once a quick, clean challenge exists, don't trade it for an
         # extra second of separation just to reopen a better combo.
@@ -618,7 +624,8 @@ class Director:
             cut = int(c[ok].min()) + 16
             quick = [i for i in selected if c[i] <= cut]
             selected = quick or [int(np.flatnonzero(ok & (c <= cut))[0])]
-        self.planner.spent["recovery"] += int(c.sum())
+        if self.planner:
+            self.planner.spent["recovery"] += int(c.sum())
         if self.tree:
             group = self.tree.normal(
                 node, aim, z, c, scripts, ok, val, selected, depth, (e.roll_ns - before) * 1e-9
