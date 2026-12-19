@@ -5,6 +5,7 @@ from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import peppi_py
@@ -13,10 +14,24 @@ from arena import Match
 from examples.slipstream.demo import INPUTS, MATCH
 from melee_sim import Stage, dtypes
 import publish
+import showmatch
 from replay import slp_writer as slp
 from theater import GrowingReplay
 from versus_playback import cases, controller_inputs
 from viewer.records import records
+
+
+class PlaybackSelection(unittest.TestCase):
+    def test_use_native_recording_when_available_and_respect_overrides(self):
+        with patch.dict(os.environ, {"TAS_DOLPHIN": "", "TAS_ISO": ""}):
+            self.assertEqual(showmatch.parse([]).playback, "raw")
+            self.assertEqual(showmatch.parse(["--viewer"]).playback, "native")
+            os.environ["TAS_DOLPHIN"] = "/path/to/dolphin"
+            self.assertEqual(showmatch.parse([]).playback, "raw")
+            os.environ["TAS_ISO"] = "/path/to/disc.iso"
+            self.assertEqual(showmatch.parse([]).playback, "native")
+            for mode in ("raw", "native", "verify"):
+                self.assertEqual(showmatch.parse(["--playback", mode]).playback, mode)
 
 
 class ReplayMetadata(unittest.TestCase):

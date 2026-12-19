@@ -76,15 +76,23 @@ under `showmatch/runs/`. Use `--out` to select a different directory.
 
 ## Optional native playback and film
 
-The default export records ground IDs, L-cancel results, combo counts, hit
-attribution, animation and instance IDs, fractional counters and fighter
-state flags directly from the simulator. It tracks character usage through
+The simulator records ground IDs, L-cancel results, combo counts, hit
+attribution, animation and instance IDs, fractional counters, fighter
+state flags and the action-specific word. It tracks character usage through
 transformations and includes active Ice Climbers followers.
 
-Use `--playback native` to capture Dolphin's render-dependent visibility and
-action-specific data. Use `--playback verify` to also check replay playback.
-Both require a compatible Slippi playback build with a headless executable,
-`xvfb-run`, and the disc image configured above.
+`./tas generate` uses the native Slippi recording when you run the viewer or
+set both `TAS_DOLPHIN` and `TAS_ISO`. This preserves the actual render timing
+and GameCube object addresses in the finished replay. Otherwise it exports
+directly from the simulator.
+
+- `--playback raw` always uses the simulator. It projects visibility once per
+  step and writes zero for dynamic GameCube addresses.
+- `--playback native` selects the Dolphin recording explicitly.
+- `--playback verify` also checks playback with resync off and on.
+
+Headless playback requires a compatible Slippi playback build, `xvfb-run`
+and the configured disc image.
 
 ```sh
 export TAS_ISHIIRUKA=/absolute/path/to/built/Ishiiruka
@@ -109,8 +117,10 @@ playback setup and `TAS_CODES`. Each run needs a new output directory.
 Each pass shuffles the roster and plays a seeded sequence of controller
 inputs with resync disabled. Add `--stages 9 11` to either command to run
 only Onett and Rainbow Cruise with the same matchups and inputs. Each stage
-gets its own directory with the replays and a playback log. The command
-exits with an error if any comparison fails. See the
+gets its own directory with the replays and a playback log. The check
+reports held visibility flags and native object addresses, then compares
+every saved native post-frame byte with the recording. It exits with an
+error if any comparison fails. See the
 [coverage and limitations](RELEASE.md#versus-stages).
 
 The Slipstream camera also needs local Ishiiruka CMake objects, software OpenGL,

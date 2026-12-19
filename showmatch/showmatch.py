@@ -3,6 +3,7 @@
 from dataclasses import asdict
 import argparse
 import json
+import os
 from pathlib import Path
 import secrets
 import time
@@ -149,8 +150,8 @@ def parse(argv=None):
     p.add_argument(
         "--playback",
         choices=["native", "verify", "raw"],
-        default="raw",
-        help="record in Dolphin, additionally check resync on and off, or export from the simulator (default)",
+        help="use Dolphin (default with --viewer or TAS_DOLPHIN and TAS_ISO), "
+             "verify both resync modes, or export from the simulator alone (default otherwise)",
     )
     p.add_argument(
         "--taste",
@@ -208,6 +209,11 @@ def parse(argv=None):
         args.viewer = True
     if args.viewer:
         args.live = True
+    if args.playback is None:
+        # Only the actual playback knows which renders ran and where
+        # dynamic objects were allocated. A live viewer already recorded it.
+        configured = os.getenv("TAS_DOLPHIN") and os.getenv("TAS_ISO")
+        args.playback = "native" if args.viewer or configured else "raw"
     if args.buffer is None:
         args.buffer = 8.0
     if args.tree is None:
