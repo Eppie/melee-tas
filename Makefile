@@ -28,6 +28,7 @@ check-simulator:
 build: check-simulator
 	uv sync --locked --python 3.12 --inexact
 	$(MAKE) -C "$(TAS_SIM)" -j$(JOBS) python-release
+	$(MAKE) -C showmatch engine.so tas-probes.so
 	@mkdir -p .local
 	@printf '%s\n' "$(TAS_SIM)" > .local/simulator
 
