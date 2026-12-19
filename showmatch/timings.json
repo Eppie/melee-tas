@@ -1,0 +1,1848 @@
+{
+  "0": {
+    "name": "Mario",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 7.57
+      },
+      "fair": {
+        "first": 18,
+        "state": 66,
+        "reach": 13.48
+      },
+      "bair": {
+        "first": 6,
+        "state": 67,
+        "reach": 10.91
+      },
+      "uair": {
+        "first": 4,
+        "state": 68,
+        "reach": 13.31
+      },
+      "dair": {
+        "first": 10,
+        "state": 69,
+        "reach": 8.19
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 19.59
+      },
+      "ftilt": {
+        "first": 5,
+        "state": 53,
+        "reach": 20.75
+      },
+      "utilt": {
+        "first": 4,
+        "state": 56,
+        "reach": 15.59
+      },
+      "dtilt": {
+        "first": 5,
+        "state": 57,
+        "reach": 15.48
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 16.44
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 10.02
+      },
+      "usmash": {
+        "first": 9,
+        "state": 63,
+        "reach": 6.93
+      },
+      "dsmash": {
+        "first": 5,
+        "state": 64,
+        "reach": 16.8
+      }
+    }
+  },
+  "1": {
+    "name": "Fox",
+    "squat": 3,
+    "attacks": {
+      "nair": {
+        "first": 4,
+        "state": 65,
+        "reach": 9.23
+      },
+      "fair": {
+        "first": 6,
+        "state": 66,
+        "reach": 11.64
+      },
+      "bair": {
+        "first": 4,
+        "state": 67,
+        "reach": 13.04
+      },
+      "uair": {
+        "first": 8,
+        "state": 68,
+        "reach": 9.34
+      },
+      "dair": {
+        "first": 5,
+        "state": 69,
+        "reach": 8.71
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 13.43
+      },
+      "ftilt": {
+        "first": 5,
+        "state": 53,
+        "reach": 7.46
+      },
+      "utilt": {
+        "first": 5,
+        "state": 56,
+        "reach": 8.92
+      },
+      "dtilt": {
+        "first": 7,
+        "state": 57,
+        "reach": 15.59
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 9.53
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 12.16
+      },
+      "usmash": {
+        "first": 7,
+        "state": 63,
+        "reach": 10.63
+      },
+      "dsmash": {
+        "first": 6,
+        "state": 64,
+        "reach": 13.79
+      }
+    }
+  },
+  "2": {
+    "name": "Captain Falcon",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 7,
+        "state": 65,
+        "reach": 16.45
+      },
+      "fair": {
+        "first": 14,
+        "state": 66,
+        "reach": 10.19
+      },
+      "bair": {
+        "first": 10,
+        "state": 67,
+        "reach": 16.9
+      },
+      "uair": {
+        "first": 6,
+        "state": 68,
+        "reach": 16.99
+      },
+      "dair": {
+        "first": 16,
+        "state": 69,
+        "reach": 7.97
+      },
+      "fsmash": {
+        "first": 18,
+        "state": 60,
+        "reach": 5.74
+      },
+      "ftilt": {
+        "first": 9,
+        "state": 53,
+        "reach": 20.2
+      },
+      "utilt": {
+        "first": 17,
+        "state": 56,
+        "reach": 8.06
+      },
+      "dtilt": {
+        "first": 10,
+        "state": 57,
+        "reach": 18.94
+      },
+      "jab": {
+        "first": 3,
+        "state": 44,
+        "reach": 14.12
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 10.73
+      },
+      "usmash": {
+        "first": 21,
+        "state": 63,
+        "reach": 13.4
+      },
+      "dsmash": {
+        "first": 19,
+        "state": 64,
+        "reach": 21.53
+      }
+    }
+  },
+  "3": {
+    "name": "Donkey Kong",
+    "squat": 5,
+    "attacks": {
+      "nair": {
+        "first": 10,
+        "state": 65,
+        "reach": 17.13
+      },
+      "fair": {
+        "first": 25,
+        "state": 66,
+        "reach": 18.39
+      },
+      "bair": {
+        "first": 7,
+        "state": 67,
+        "reach": 22.26
+      },
+      "uair": {
+        "first": 6,
+        "state": 68,
+        "reach": 16.99
+      },
+      "dair": {
+        "first": 18,
+        "state": 69,
+        "reach": 9.55
+      },
+      "fsmash": {
+        "first": 22,
+        "state": 60,
+        "reach": 29.69
+      },
+      "ftilt": {
+        "first": 8,
+        "state": 53,
+        "reach": 11.31
+      },
+      "utilt": {
+        "first": 6,
+        "state": 56,
+        "reach": 10.66
+      },
+      "dtilt": {
+        "first": 6,
+        "state": 57,
+        "reach": 26.01
+      },
+      "jab": {
+        "first": 5,
+        "state": 44,
+        "reach": 21.87
+      },
+      "grab": {
+        "first": 8,
+        "state": 212,
+        "reach": 17.58
+      },
+      "usmash": {
+        "first": 14,
+        "state": 63,
+        "reach": 7.89
+      },
+      "dsmash": {
+        "first": 10,
+        "state": 64,
+        "reach": 12.88
+      }
+    }
+  },
+  "4": {
+    "name": "Kirby",
+    "squat": 3,
+    "attacks": {
+      "nair": {
+        "first": 10,
+        "state": 65,
+        "reach": 5.19
+      },
+      "fair": {
+        "first": 10,
+        "state": 66,
+        "reach": 14.39
+      },
+      "bair": {
+        "first": 6,
+        "state": 67,
+        "reach": 13.67
+      },
+      "uair": {
+        "first": 11,
+        "state": 68,
+        "reach": 9.88
+      },
+      "dair": {
+        "first": 18,
+        "state": 69,
+        "reach": 9.12
+      },
+      "fsmash": {
+        "first": 13,
+        "state": 60,
+        "reach": 11.79
+      },
+      "ftilt": {
+        "first": 5,
+        "state": 53,
+        "reach": 18.19
+      },
+      "utilt": {
+        "first": 4,
+        "state": 56,
+        "reach": 12.77
+      },
+      "dtilt": {
+        "first": 4,
+        "state": 57,
+        "reach": 19.91
+      },
+      "jab": {
+        "first": 3,
+        "state": 44,
+        "reach": 14.48
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 14.9
+      },
+      "usmash": {
+        "first": 13,
+        "state": 63,
+        "reach": 8.68
+      },
+      "dsmash": {
+        "first": 7,
+        "state": 64,
+        "reach": 11.06
+      }
+    }
+  },
+  "5": {
+    "name": "Bowser",
+    "squat": 8,
+    "attacks": {
+      "nair": {
+        "first": 8,
+        "state": 65,
+        "reach": 14.59
+      },
+      "fair": {
+        "first": 8,
+        "state": 66,
+        "reach": 9.36
+      },
+      "bair": {
+        "first": 9,
+        "state": 67,
+        "reach": 14.12
+      },
+      "uair": {
+        "first": 22,
+        "state": 68,
+        "reach": 16.26
+      },
+      "dair": {
+        "first": 14,
+        "state": 69,
+        "reach": 10.45
+      },
+      "fsmash": {
+        "first": 29,
+        "state": 60,
+        "reach": 15.55
+      },
+      "ftilt": {
+        "first": 12,
+        "state": 53,
+        "reach": 27.74
+      },
+      "utilt": {
+        "first": 7,
+        "state": 56,
+        "reach": 20.22
+      },
+      "dtilt": {
+        "first": 14,
+        "state": 57,
+        "reach": 27.17
+      },
+      "jab": {
+        "first": 7,
+        "state": 44,
+        "reach": 10.0
+      },
+      "grab": {
+        "first": 9,
+        "state": 212,
+        "reach": 19.24
+      },
+      "usmash": {
+        "first": 16,
+        "state": 63,
+        "reach": 8.2
+      },
+      "dsmash": {
+        "first": 14,
+        "state": 64,
+        "reach": 16.25
+      }
+    }
+  },
+  "6": {
+    "name": "Link",
+    "squat": 6,
+    "attacks": {
+      "nair": {
+        "first": 4,
+        "state": 65,
+        "reach": 13.06
+      },
+      "fair": {
+        "first": 14,
+        "state": 66,
+        "reach": 21.07
+      },
+      "bair": {
+        "first": 6,
+        "state": 67,
+        "reach": 11.52
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 8.76
+      },
+      "dair": {
+        "first": 13,
+        "state": 69,
+        "reach": 7.07
+      },
+      "fsmash": {
+        "first": 15,
+        "state": 60,
+        "reach": 27.83
+      },
+      "ftilt": {
+        "first": 16,
+        "state": 53,
+        "reach": 9.56
+      },
+      "utilt": {
+        "first": 9,
+        "state": 56,
+        "reach": 13.46
+      },
+      "dtilt": {
+        "first": 14,
+        "state": 57,
+        "reach": 23.8
+      },
+      "jab": {
+        "first": 6,
+        "state": 44,
+        "reach": 23.04
+      },
+      "grab": {
+        "first": 11,
+        "state": 212,
+        "reach": 17.96
+      },
+      "usmash": {
+        "first": 11,
+        "state": 63,
+        "reach": 13.9
+      },
+      "dsmash": {
+        "first": 9,
+        "state": 64,
+        "reach": 23.8
+      }
+    }
+  },
+  "7": {
+    "name": "Sheik",
+    "squat": 3,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 11.91
+      },
+      "fair": {
+        "first": 5,
+        "state": 66,
+        "reach": 9.03
+      },
+      "bair": {
+        "first": 4,
+        "state": 67,
+        "reach": 19.35
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 7.07
+      },
+      "dair": {
+        "first": 15,
+        "state": 69,
+        "reach": 6.12
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 17.58
+      },
+      "ftilt": {
+        "first": 5,
+        "state": 53,
+        "reach": 18.27
+      },
+      "utilt": {
+        "first": 5,
+        "state": 56,
+        "reach": 6.0
+      },
+      "dtilt": {
+        "first": 5,
+        "state": 57,
+        "reach": 18.75
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 18.44
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 14.45
+      },
+      "usmash": {
+        "first": 12,
+        "state": 63,
+        "reach": 4.44
+      },
+      "dsmash": {
+        "first": 5,
+        "state": 64,
+        "reach": 15.24
+      }
+    }
+  },
+  "8": {
+    "name": "Ness",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 5,
+        "state": 65,
+        "reach": 5.19
+      },
+      "fair": {
+        "first": 8,
+        "state": 66,
+        "reach": 16.01
+      },
+      "bair": {
+        "first": 10,
+        "state": 67,
+        "reach": 11.29
+      },
+      "uair": {
+        "first": 8,
+        "state": 68,
+        "reach": 7.35
+      },
+      "dair": {
+        "first": 20,
+        "state": 69,
+        "reach": 6.7
+      },
+      "fsmash": {
+        "first": 16,
+        "state": 341,
+        "reach": 22.97
+      },
+      "ftilt": {
+        "first": 7,
+        "state": 53,
+        "reach": 12.37
+      },
+      "utilt": {
+        "first": 5,
+        "state": 56,
+        "reach": 6.65
+      },
+      "dtilt": {
+        "first": 3,
+        "state": 57,
+        "reach": 13.83
+      },
+      "jab": {
+        "first": 3,
+        "state": 44,
+        "reach": 14.05
+      },
+      "grab": {
+        "first": 8,
+        "state": 212,
+        "reach": 9.96
+      },
+      "usmash": {
+        "first": 12,
+        "state": 342,
+        "reach": 15.77
+      },
+      "dsmash": {
+        "first": 12,
+        "state": 345,
+        "reach": 16.96
+      }
+    }
+  },
+  "9": {
+    "name": "Peach",
+    "squat": 5,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 10.54
+      },
+      "fair": {
+        "first": 16,
+        "state": 66,
+        "reach": 8.71
+      },
+      "bair": {
+        "first": 6,
+        "state": 67,
+        "reach": 9.74
+      },
+      "uair": {
+        "first": 7,
+        "state": 68,
+        "reach": 7.41
+      },
+      "dair": {
+        "first": 12,
+        "state": 69,
+        "reach": 9.22
+      },
+      "fsmash": {
+        "first": 15,
+        "state": 351,
+        "reach": 7.77
+      },
+      "ftilt": {
+        "first": 6,
+        "state": 53,
+        "reach": 9.28
+      },
+      "utilt": {
+        "first": 9,
+        "state": 56,
+        "reach": 9.4
+      },
+      "dtilt": {
+        "first": 12,
+        "state": 57,
+        "reach": 16.84
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 16.07
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 11.99
+      },
+      "usmash": {
+        "first": 13,
+        "state": 63,
+        "reach": 8.18
+      },
+      "dsmash": {
+        "first": 5,
+        "state": 64,
+        "reach": 12.5
+      }
+    }
+  },
+  "10": {
+    "name": "Ice Climbers",
+    "squat": 3,
+    "attacks": {
+      "nair": {
+        "first": 6,
+        "state": 65,
+        "reach": 4.95
+      },
+      "fair": {
+        "first": 19,
+        "state": 66,
+        "reach": 7.71
+      },
+      "bair": {
+        "first": 8,
+        "state": 67,
+        "reach": 14.34
+      },
+      "uair": {
+        "first": 6,
+        "state": 68,
+        "reach": 4.23
+      },
+      "dair": {
+        "first": 3,
+        "state": 69,
+        "reach": 5.84
+      },
+      "fsmash": {
+        "first": 13,
+        "state": 60,
+        "reach": 8.2
+      },
+      "ftilt": {
+        "first": 6,
+        "state": 53,
+        "reach": 9.25
+      },
+      "utilt": {
+        "first": 8,
+        "state": 56,
+        "reach": 4.88
+      },
+      "dtilt": {
+        "first": 8,
+        "state": 57,
+        "reach": 19.55
+      },
+      "jab": {
+        "first": 4,
+        "state": 44,
+        "reach": 16.58
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 11.15
+      },
+      "usmash": {
+        "first": 14,
+        "state": 63,
+        "reach": 10.43
+      },
+      "dsmash": {
+        "first": 6,
+        "state": 64,
+        "reach": 13.71
+      }
+    }
+  },
+  "12": {
+    "name": "Pikachu",
+    "squat": 3,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 6.4
+      },
+      "fair": {
+        "first": 10,
+        "state": 66,
+        "reach": 12.65
+      },
+      "bair": {
+        "first": 4,
+        "state": 67,
+        "reach": 7.1
+      },
+      "uair": {
+        "first": 3,
+        "state": 68,
+        "reach": 14.17
+      },
+      "dair": {
+        "first": 14,
+        "state": 69,
+        "reach": 5.91
+      },
+      "fsmash": {
+        "first": 16,
+        "state": 60,
+        "reach": 10.98
+      },
+      "ftilt": {
+        "first": 5,
+        "state": 53,
+        "reach": 15.79
+      },
+      "utilt": {
+        "first": 7,
+        "state": 56,
+        "reach": 10.15
+      },
+      "dtilt": {
+        "first": 7,
+        "state": 57,
+        "reach": 18.0
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 14.65
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 9.84
+      },
+      "usmash": {
+        "first": 8,
+        "state": 63,
+        "reach": 11.05
+      },
+      "dsmash": {
+        "first": 7,
+        "state": 64,
+        "reach": 11.72
+      }
+    }
+  },
+  "13": {
+    "name": "Samus",
+    "squat": 3,
+    "attacks": {
+      "nair": {
+        "first": 5,
+        "state": 65,
+        "reach": 10.38
+      },
+      "fair": {
+        "first": 4,
+        "state": 66,
+        "reach": 14.17
+      },
+      "bair": {
+        "first": 9,
+        "state": 67,
+        "reach": 15.77
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 7.54
+      },
+      "dair": {
+        "first": 18,
+        "state": 69,
+        "reach": 13.02
+      },
+      "fsmash": {
+        "first": 10,
+        "state": 60,
+        "reach": 20.55
+      },
+      "ftilt": {
+        "first": 6,
+        "state": 53,
+        "reach": 13.02
+      },
+      "utilt": {
+        "first": 14,
+        "state": 56,
+        "reach": 9.2
+      },
+      "dtilt": {
+        "first": 6,
+        "state": 57,
+        "reach": 22.36
+      },
+      "jab": {
+        "first": 3,
+        "state": 44,
+        "reach": 16.58
+      },
+      "grab": {
+        "first": 18,
+        "state": 212,
+        "reach": 16.25
+      },
+      "usmash": {
+        "first": 12,
+        "state": 63,
+        "reach": 17.91
+      },
+      "dsmash": {
+        "first": 6,
+        "state": 64,
+        "reach": 19.28
+      }
+    }
+  },
+  "14": {
+    "name": "Yoshi",
+    "squat": 5,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 8.56
+      },
+      "fair": {
+        "first": 19,
+        "state": 66,
+        "reach": 15.15
+      },
+      "bair": {
+        "first": 10,
+        "state": 67,
+        "reach": 12.98
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 8.31
+      },
+      "dair": {
+        "first": 18,
+        "state": 69,
+        "reach": 9.65
+      },
+      "fsmash": {
+        "first": 14,
+        "state": 60,
+        "reach": 21.33
+      },
+      "ftilt": {
+        "first": 6,
+        "state": 53,
+        "reach": 17.64
+      },
+      "utilt": {
+        "first": 8,
+        "state": 56,
+        "reach": 9.11
+      },
+      "dtilt": {
+        "first": 8,
+        "state": 57,
+        "reach": 20.46
+      },
+      "jab": {
+        "first": 3,
+        "state": 44,
+        "reach": 17.02
+      },
+      "grab": {
+        "first": 18,
+        "state": 212,
+        "reach": 12.0
+      },
+      "usmash": {
+        "first": 11,
+        "state": 63,
+        "reach": 12.44
+      },
+      "dsmash": {
+        "first": 6,
+        "state": 64,
+        "reach": 22.12
+      }
+    }
+  },
+  "15": {
+    "name": "Jigglypuff",
+    "squat": 5,
+    "attacks": {
+      "nair": {
+        "first": 6,
+        "state": 65,
+        "reach": 12.54
+      },
+      "fair": {
+        "first": 7,
+        "state": 66,
+        "reach": 9.66
+      },
+      "bair": {
+        "first": 9,
+        "state": 67,
+        "reach": 13.37
+      },
+      "uair": {
+        "first": 9,
+        "state": 68,
+        "reach": 9.36
+      },
+      "dair": {
+        "first": 5,
+        "state": 69,
+        "reach": 8.21
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 12.05
+      },
+      "ftilt": {
+        "first": 6,
+        "state": 53,
+        "reach": 10.73
+      },
+      "utilt": {
+        "first": 8,
+        "state": 56,
+        "reach": 4.62
+      },
+      "dtilt": {
+        "first": 10,
+        "state": 57,
+        "reach": 17.11
+      },
+      "jab": {
+        "first": 5,
+        "state": 44,
+        "reach": 15.15
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 14.19
+      },
+      "usmash": {
+        "first": 7,
+        "state": 63,
+        "reach": 11.8
+      },
+      "dsmash": {
+        "first": 9,
+        "state": 64,
+        "reach": 13.42
+      }
+    }
+  },
+  "16": {
+    "name": "Mewtwo",
+    "squat": 5,
+    "attacks": {
+      "nair": {
+        "first": 5,
+        "state": 65,
+        "reach": 8.59
+      },
+      "fair": {
+        "first": 5,
+        "state": 66,
+        "reach": 10.77
+      },
+      "bair": {
+        "first": 12,
+        "state": 67,
+        "reach": 19.23
+      },
+      "uair": {
+        "first": 9,
+        "state": 68,
+        "reach": 13.09
+      },
+      "dair": {
+        "first": 18,
+        "state": 69,
+        "reach": 11.57
+      },
+      "fsmash": {
+        "first": 18,
+        "state": 60,
+        "reach": 25.58
+      },
+      "ftilt": {
+        "first": 6,
+        "state": 53,
+        "reach": 23.31
+      },
+      "utilt": {
+        "first": 6,
+        "state": 56,
+        "reach": 18.02
+      },
+      "dtilt": {
+        "first": 5,
+        "state": 57,
+        "reach": 20.24
+      },
+      "jab": {
+        "first": 8,
+        "state": 44,
+        "reach": 16.8
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 14.45
+      },
+      "usmash": {
+        "first": 9,
+        "state": 63,
+        "reach": 9.76
+      },
+      "dsmash": {
+        "first": 20,
+        "state": 64,
+        "reach": 22.26
+      }
+    }
+  },
+  "17": {
+    "name": "Luigi",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 10.1
+      },
+      "fair": {
+        "first": 7,
+        "state": 66,
+        "reach": 6.84
+      },
+      "bair": {
+        "first": 6,
+        "state": 67,
+        "reach": 14.85
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 12.38
+      },
+      "dair": {
+        "first": 10,
+        "state": 69,
+        "reach": 8.31
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 20.95
+      },
+      "ftilt": {
+        "first": 4,
+        "state": 53,
+        "reach": 17.64
+      },
+      "utilt": {
+        "first": 4,
+        "state": 56,
+        "reach": 10.99
+      },
+      "dtilt": {
+        "first": 5,
+        "state": 57,
+        "reach": 14.58
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 18.46
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 12.99
+      },
+      "usmash": {
+        "first": 9,
+        "state": 63,
+        "reach": 8.63
+      },
+      "dsmash": {
+        "first": 5,
+        "state": 64,
+        "reach": 18.55
+      }
+    }
+  },
+  "18": {
+    "name": "Marth",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 6,
+        "state": 65,
+        "reach": 18.54
+      },
+      "fair": {
+        "first": 4,
+        "state": 66,
+        "reach": 15.01
+      },
+      "bair": {
+        "first": 7,
+        "state": 67,
+        "reach": 17.61
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 16.04
+      },
+      "dair": {
+        "first": 6,
+        "state": 69,
+        "reach": 13.64
+      },
+      "fsmash": {
+        "first": 10,
+        "state": 60,
+        "reach": 18.63
+      },
+      "ftilt": {
+        "first": 7,
+        "state": 53,
+        "reach": 12.45
+      },
+      "utilt": {
+        "first": 6,
+        "state": 56,
+        "reach": 20.77
+      },
+      "dtilt": {
+        "first": 7,
+        "state": 57,
+        "reach": 27.51
+      },
+      "jab": {
+        "first": 4,
+        "state": 44,
+        "reach": 20.36
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 18.73
+      },
+      "usmash": {
+        "first": 13,
+        "state": 63,
+        "reach": 10.59
+      },
+      "dsmash": {
+        "first": 5,
+        "state": 64,
+        "reach": 17.99
+      }
+    }
+  },
+  "19": {
+    "name": "Zelda",
+    "squat": 6,
+    "attacks": {
+      "nair": {
+        "first": 6,
+        "state": 65,
+        "reach": 9.73
+      },
+      "fair": {
+        "first": 8,
+        "state": 66,
+        "reach": 16.75
+      },
+      "bair": {
+        "first": 5,
+        "state": 67,
+        "reach": 15.84
+      },
+      "uair": {
+        "first": 14,
+        "state": 68,
+        "reach": 7.93
+      },
+      "dair": {
+        "first": 14,
+        "state": 69,
+        "reach": 5.4
+      },
+      "fsmash": {
+        "first": 16,
+        "state": 60,
+        "reach": 19.55
+      },
+      "ftilt": {
+        "first": 12,
+        "state": 53,
+        "reach": 18.06
+      },
+      "utilt": {
+        "first": 10,
+        "state": 56,
+        "reach": 11.37
+      },
+      "dtilt": {
+        "first": 5,
+        "state": 57,
+        "reach": 15.2
+      },
+      "jab": {
+        "first": 11,
+        "state": 44,
+        "reach": 19.74
+      },
+      "grab": {
+        "first": 12,
+        "state": 212,
+        "reach": 12.76
+      },
+      "usmash": {
+        "first": 5,
+        "state": 63,
+        "reach": 8.05
+      },
+      "dsmash": {
+        "first": 4,
+        "state": 64,
+        "reach": 14.65
+      }
+    }
+  },
+  "20": {
+    "name": "Young Link",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 4,
+        "state": 65,
+        "reach": 11.09
+      },
+      "fair": {
+        "first": 14,
+        "state": 66,
+        "reach": 18.23
+      },
+      "bair": {
+        "first": 6,
+        "state": 67,
+        "reach": 10.24
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 8.16
+      },
+      "dair": {
+        "first": 13,
+        "state": 69,
+        "reach": 6.95
+      },
+      "fsmash": {
+        "first": 15,
+        "state": 60,
+        "reach": 22.55
+      },
+      "ftilt": {
+        "first": 11,
+        "state": 53,
+        "reach": 8.23
+      },
+      "utilt": {
+        "first": 9,
+        "state": 56,
+        "reach": 11.1
+      },
+      "dtilt": {
+        "first": 14,
+        "state": 57,
+        "reach": 20.05
+      },
+      "jab": {
+        "first": 6,
+        "state": 44,
+        "reach": 19.12
+      },
+      "grab": {
+        "first": 11,
+        "state": 212,
+        "reach": 16.04
+      },
+      "usmash": {
+        "first": 11,
+        "state": 63,
+        "reach": 11.35
+      },
+      "dsmash": {
+        "first": 9,
+        "state": 64,
+        "reach": 20.38
+      }
+    }
+  },
+  "21": {
+    "name": "Dr. Mario",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 7.22
+      },
+      "fair": {
+        "first": 18,
+        "state": 66,
+        "reach": 14.06
+      },
+      "bair": {
+        "first": 6,
+        "state": 67,
+        "reach": 13.49
+      },
+      "uair": {
+        "first": 4,
+        "state": 68,
+        "reach": 13.31
+      },
+      "dair": {
+        "first": 10,
+        "state": 69,
+        "reach": 7.8
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 13.83
+      },
+      "ftilt": {
+        "first": 4,
+        "state": 53,
+        "reach": 15.99
+      },
+      "utilt": {
+        "first": 4,
+        "state": 56,
+        "reach": 15.6
+      },
+      "dtilt": {
+        "first": 5,
+        "state": 57,
+        "reach": 15.48
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 16.45
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 10.02
+      },
+      "usmash": {
+        "first": 9,
+        "state": 63,
+        "reach": 7.67
+      },
+      "dsmash": {
+        "first": 5,
+        "state": 64,
+        "reach": 14.65
+      }
+    }
+  },
+  "22": {
+    "name": "Falco",
+    "squat": 5,
+    "attacks": {
+      "nair": {
+        "first": 4,
+        "state": 65,
+        "reach": 10.06
+      },
+      "fair": {
+        "first": 6,
+        "state": 66,
+        "reach": 12.58
+      },
+      "bair": {
+        "first": 4,
+        "state": 67,
+        "reach": 14.21
+      },
+      "uair": {
+        "first": 8,
+        "state": 68,
+        "reach": 6.0
+      },
+      "dair": {
+        "first": 5,
+        "state": 69,
+        "reach": 9.1
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 14.87
+      },
+      "ftilt": {
+        "first": 5,
+        "state": 53,
+        "reach": 8.09
+      },
+      "utilt": {
+        "first": 5,
+        "state": 56,
+        "reach": 9.87
+      },
+      "dtilt": {
+        "first": 7,
+        "state": 57,
+        "reach": 12.25
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 10.99
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 13.36
+      },
+      "usmash": {
+        "first": 7,
+        "state": 63,
+        "reach": 11.14
+      },
+      "dsmash": {
+        "first": 6,
+        "state": 64,
+        "reach": 15.12
+      }
+    }
+  },
+  "23": {
+    "name": "Pichu",
+    "squat": 3,
+    "attacks": {
+      "nair": {
+        "first": 3,
+        "state": 65,
+        "reach": 5.78
+      },
+      "fair": {
+        "first": 10,
+        "state": 66,
+        "reach": 10.29
+      },
+      "bair": {
+        "first": 4,
+        "state": 67,
+        "reach": 7.32
+      },
+      "uair": {
+        "first": 4,
+        "state": 68,
+        "reach": 10.07
+      },
+      "dair": {
+        "first": 14,
+        "state": 69,
+        "reach": 6.22
+      },
+      "fsmash": {
+        "first": 16,
+        "state": 60,
+        "reach": 16.65
+      },
+      "ftilt": {
+        "first": 5,
+        "state": 53,
+        "reach": 9.05
+      },
+      "utilt": {
+        "first": 7,
+        "state": 56,
+        "reach": 7.8
+      },
+      "dtilt": {
+        "first": 7,
+        "state": 57,
+        "reach": 16.96
+      },
+      "jab": {
+        "first": 2,
+        "state": 44,
+        "reach": 11.67
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 10.35
+      },
+      "usmash": {
+        "first": 9,
+        "state": 63,
+        "reach": 10.2
+      },
+      "dsmash": {
+        "first": 7,
+        "state": 64,
+        "reach": 9.96
+      }
+    }
+  },
+  "24": {
+    "name": "Mr. Game & Watch",
+    "squat": 4,
+    "attacks": {
+      "nair": {
+        "first": 20,
+        "state": 347,
+        "reach": 11.72
+      },
+      "fair": {
+        "first": 10,
+        "state": 66,
+        "reach": 19.0
+      },
+      "bair": {
+        "first": 10,
+        "state": 348,
+        "reach": 19.84
+      },
+      "uair": {
+        "first": 7,
+        "state": 349,
+        "reach": 5.48
+      },
+      "dair": {
+        "first": 12,
+        "state": 69,
+        "reach": 5.87
+      },
+      "fsmash": {
+        "first": 13,
+        "state": 346,
+        "reach": 20.62
+      },
+      "ftilt": {
+        "first": 13,
+        "state": 53,
+        "reach": 19.48
+      },
+      "utilt": {
+        "first": 9,
+        "state": 56,
+        "reach": 12.03
+      },
+      "dtilt": {
+        "first": 6,
+        "state": 345,
+        "reach": 18.73
+      },
+      "jab": {
+        "first": 4,
+        "state": 341,
+        "reach": 17.37
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 13.05
+      },
+      "usmash": {
+        "first": 24,
+        "state": 63,
+        "reach": 11.27
+      },
+      "dsmash": {
+        "first": 15,
+        "state": 64,
+        "reach": 16.23
+      }
+    }
+  },
+  "25": {
+    "name": "Ganondorf",
+    "squat": 6,
+    "attacks": {
+      "nair": {
+        "first": 7,
+        "state": 65,
+        "reach": 17.06
+      },
+      "fair": {
+        "first": 14,
+        "state": 66,
+        "reach": 10.75
+      },
+      "bair": {
+        "first": 10,
+        "state": 67,
+        "reach": 21.01
+      },
+      "uair": {
+        "first": 6,
+        "state": 68,
+        "reach": 18.28
+      },
+      "dair": {
+        "first": 16,
+        "state": 69,
+        "reach": 8.28
+      },
+      "fsmash": {
+        "first": 20,
+        "state": 60,
+        "reach": 6.27
+      },
+      "ftilt": {
+        "first": 9,
+        "state": 53,
+        "reach": 22.64
+      },
+      "utilt": {
+        "first": 81,
+        "state": 56,
+        "reach": 18.92
+      },
+      "dtilt": {
+        "first": 10,
+        "state": 57,
+        "reach": 20.36
+      },
+      "jab": {
+        "first": 3,
+        "state": 44,
+        "reach": 16.14
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 11.5
+      },
+      "usmash": {
+        "first": 21,
+        "state": 63,
+        "reach": 12.72
+      },
+      "dsmash": {
+        "first": 19,
+        "state": 64,
+        "reach": 24.15
+      }
+    }
+  },
+  "26": {
+    "name": "Roy",
+    "squat": 5,
+    "attacks": {
+      "nair": {
+        "first": 7,
+        "state": 65,
+        "reach": 19.11
+      },
+      "fair": {
+        "first": 5,
+        "state": 66,
+        "reach": 11.83
+      },
+      "bair": {
+        "first": 8,
+        "state": 67,
+        "reach": 17.7
+      },
+      "uair": {
+        "first": 5,
+        "state": 68,
+        "reach": 13.29
+      },
+      "dair": {
+        "first": 7,
+        "state": 69,
+        "reach": 14.98
+      },
+      "fsmash": {
+        "first": 12,
+        "state": 60,
+        "reach": 21.78
+      },
+      "ftilt": {
+        "first": 9,
+        "state": 53,
+        "reach": 20.78
+      },
+      "utilt": {
+        "first": 7,
+        "state": 56,
+        "reach": 18.02
+      },
+      "dtilt": {
+        "first": 8,
+        "state": 57,
+        "reach": 26.27
+      },
+      "jab": {
+        "first": 4,
+        "state": 44,
+        "reach": 12.19
+      },
+      "grab": {
+        "first": 7,
+        "state": 212,
+        "reach": 17.83
+      },
+      "usmash": {
+        "first": 15,
+        "state": 63,
+        "reach": 5.5
+      },
+      "dsmash": {
+        "first": 6,
+        "state": 64,
+        "reach": 16.99
+      }
+    }
+  }
+}
