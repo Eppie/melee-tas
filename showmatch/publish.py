@@ -176,13 +176,19 @@ def compare_states(simulation, native):
     a,b=[peppi_py.read_slippi(str(file)) for file in (simulation,native)]
     if not a.frames.id.equals(b.frames.id):
         raise ValueError("Native replay changed the frame clock")
-    def same(left,right,label):
-        if not left.equals(right):
-            lhs,rhs=left.to_pylist(),right.to_pylist()
-            sample=next((i for i,(x,y) in enumerate(zip(lhs,rhs)) if x!=y),None)
-            if sample is None:
-                raise ValueError(f"Differing lengths or types for {label}")
-            raise ValueError(f"{label} differs at frame {a.frames.id[sample].as_py()}")
+    # A later change in facing can mask an earlier change in position if
+    # we stop at the first unequal column. Compare in frame order on failure.
+    differences = []
+
+    def same(left, right, label):
+        if left.equals(right):
+            return
+        lhs, rhs = left.to_pylist(), right.to_pylist()
+        sample = next((i for i, (x, y) in enumerate(zip(lhs, rhs)) if x != y), None)
+        if sample is None:
+            raise ValueError(f"Differing lengths or types for {label}")
+        differences.append((sample, label))
+
     def fighter(p,q,label):
         for key in ("direction","state","character","percent","stocks","jumps",
                     "shield","hitlag","airborne","hurtbox_state"):
@@ -207,6 +213,9 @@ def compare_states(simulation, native):
     for key in ("type","event"):
         same(getattr(a.frames.stadium_transformation,key),
              getattr(b.frames.stadium_transformation,key),"Stadium "+key)
+    if differences:
+        sample, label = min(differences)
+        raise ValueError(f"{label} differs at frame {a.frames.id[sample].as_py()}")
     if (a.end is None or b.end is None or a.end.method!=b.end.method or
         a.end.players!=b.end.players):
         raise ValueError("Dolphin outcome differs from simulated outcome")
