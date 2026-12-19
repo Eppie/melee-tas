@@ -76,9 +76,15 @@ under `showmatch/runs/`. Use `--out` to select a different directory.
 
 ## Optional native playback and film
 
-The default export uses simulator observations. To capture native-only fields
-such as L-cancel flags, use a compatible Slippi playback build with a headless
-executable, `xvfb-run`, and the disc image configured above.
+The default export records ground IDs, L-cancel results, combo counts, hit
+attribution, animation and instance IDs, fractional counters and fighter
+state flags directly from the simulator. It tracks character usage through
+transformations and includes active Ice Climbers followers.
+
+Use `--playback native` to capture Dolphin's render-dependent visibility and
+action-specific data. Use `--playback verify` to also check replay playback.
+Both require a compatible Slippi playback build with a headless executable,
+`xvfb-run`, and the disc image configured above.
 
 ```sh
 export TAS_ISHIIRUKA=/absolute/path/to/built/Ishiiruka

@@ -59,6 +59,30 @@ and the stage hazard’s attachment mode, and omits host addresses from
 those fields. Use `--playback verify` for native metadata and an independent
 check of a new export before sharing it.
 
+## Raw replay fields
+
+The [writer](replay/slp_writer.py) uses Slippi 3.18 post-frame data in
+physical port order, including followers. Dolphin counts each character's
+post updates on that port, including the countdown. The live and saved
+writers use the same data.
+
+A separate pass with `--seed 193847 --frames 5600 --stocks 12` covered
+162,429 frames on all 29 stages. Ground IDs, L-cancel results, combo counts,
+last attacks and last hitters matched Dolphin on all 335,869 fighter
+updates. Animation IDs, instance IDs, fractional action frames, velocities
+and hitlag also matched.
+
+Two post-frame fields need extra context.
+
+- The offscreen flag comes from the previous render. The simulator models
+  one render per step. The comparison reports differences in that bit
+  separately and checks the rest of the flags strictly. The pass above
+  found 1,583 offscreen differences across Brinstar, Green Greens, Poké
+  Floats and Icicle Mountain.
+- The action-specific word (`misc_as`) holds a timer in hitstun. Other
+  actions can reuse it for unrelated data, including pointers. Raw exports
+  write the timer in hitstun and zero otherwise.
+
 ## Playback and filming
 
 The standard example runs with local disc data. Writing an SLP also requires
