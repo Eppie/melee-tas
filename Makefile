@@ -6,7 +6,7 @@ SIM_URL := https://github.com/Eppie/melee-brute.git
 SIM_REV := ad254ef78d7db3aae895ece5d558c6ec804ea0e9
 .DEFAULT_GOAL := build
 
-.PHONY: build check-simulator setup test
+.PHONY: build check-simulator setup test film
 check-simulator:
 	@if [ "$(TAS_SIM)" = "$(CURDIR)/simulator" ]; then \
 		set -eu; \
@@ -38,3 +38,7 @@ setup: build
 
 test: build
 	./tas test -v
+
+film:
+	uv sync --locked --group film
+	$(PY) viewer/camera_build.py --film .local/film
