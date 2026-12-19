@@ -95,6 +95,13 @@ def write(match, rows, out, *, timer_enabled=True, no_contest=False):
         # The last team with stocks decides the game separately.
         ordered = sorted(range(n), key=lambda j: (-stars[j], -eliminated.get(j, last + 1)))
         placements = [ordered.index(j) for j in range(n)]
+        if n == 2 and not match.teams and 0 < stars[0] == stars[1] < match.stocks:
+            # fn_801656A8 and fn_80165D60 break tied scores by KOs, then
+            # fewer falls, then port. Equal live stocks imply equal falls.
+            from capsules import singles_kos
+            p1, p2 = singles_kos(game)
+            if p2 > p1:
+                placements = [1, 0]
         finish = slp.END_RESOLVED if match.teams else slp.END_GAME
         w.save(
             str(out),

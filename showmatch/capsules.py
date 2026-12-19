@@ -23,7 +23,17 @@ def reader():
     library.tas_observe.restype = ct.c_uint
     library.tas_blast_zones.argtypes = (ct.c_void_p, ct.c_void_p)
     library.tas_blast_zones.restype = ct.c_int
+    library.tas_singles_kos.argtypes = (ct.c_void_p, ct.POINTER(ct.c_uint))
+    library.tas_singles_kos.restype = ct.c_int
     return library
+
+
+def singles_kos(game):
+    """Read credited KOs in port order from a two-player game."""
+    counts = (ct.c_uint * 2)()
+    if reader().tas_singles_kos(game._handle, counts):
+        raise RuntimeError("Could not read KO counts")
+    return tuple(counts)
 
 
 def blast_zones(e):

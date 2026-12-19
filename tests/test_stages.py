@@ -56,6 +56,29 @@ class StageSelection(unittest.TestCase):
     "Run make setup to test the Versus archives",
 )
 class StageRollouts(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get("TAS_CODES"), "Set TAS_CODES to exercise SLP export")
+    def test_tied_stock_preview_credits_marths_ko(self):
+        # NTSC 1.02 Fourside. Both players lose two stocks, but only Marth
+        # earns a KO. The no-contest standings place him first.
+        match = Match(671513, "FOURSIDE", (1, 18))
+        rng = np.random.default_rng(198)
+        tape = blank(2400)
+        for port in tape.T[:2]:
+            for tick in range(123, len(port), 9):
+                x = rng.choice([-55, 0, 55, -80, 80])
+                y = rng.choice([-65, 0, 0, 0, 65, 80])
+                scale = 80 / max(80, np.hypot(x, y))
+                port["main_x"][tick:tick+9] = int(x * scale)
+                port["main_y"][tick:tick+9] = int(y * scale)
+                port["buttons"][tick] = rng.choice([0, 0, 0, 256, 1024, 512, 32])
+                port["c_y"][tick+2:tick+4] = rng.choice([-80, 0, 0, 0, 80])
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "tied.slp"
+            _, stocks = publish.write(match, tape, out, no_contest=True)
+            self.assertEqual(stocks, (2, 2))
+            game = publish.check_inputs(match, tape, out)
+            self.assertEqual([p.placement for p in game.end.players], [1, 0])
+
     def test_all_stage_openings(self):
         # Exercise the same scripts as the generator. Replay the actual pads
         # after rollback so any worker-only changes to game state fail here.

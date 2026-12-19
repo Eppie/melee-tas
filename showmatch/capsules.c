@@ -273,3 +273,18 @@ tas_blast_zones(MslBatch *handle, float *out) {
   out[3] = stage->blast_zone.bottom + stage->cam_info.cam_y_offset;
   return 0;
 }
+
+// gm_80166378 excludes self-destructs from KOs. In singles each player's
+// only possible opponent is the other port, even for a stage-assisted KO.
+__attribute__((visibility("default"))) int
+tas_singles_kos(MslBatch *handle, unsigned *out) {
+  if (!handle || !out)
+    return -1;
+  const MslCoreMatch *m = msl_core_batch_match(handle->runtime, 0);
+  if (!m)
+    return -1;
+  const StaticPlayer *players = m->source.player.slots;
+  out[0] = players[0].kos_by_player[1];
+  out[1] = players[1].kos_by_player[0];
+  return 0;
+}
