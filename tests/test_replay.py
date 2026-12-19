@@ -42,6 +42,30 @@ class ReplayMetadata(unittest.TestCase):
         self.assertEqual(players["0"]["characters"], {"19": 1, "7": 2})
         self.assertEqual(players["1"]["characters"], {"10": 3, "11": 2})
 
+    def test_comparison_distinguishes_render_and_gameplay_flags(self):
+        writer = slp.SlpWriter(32, [slp.PlayerSpec(1), slp.PlayerSpec(18)], gecko_list=bytes(8))
+        pre = np.zeros((), dtypes.replay_pre_frame)
+        post = np.zeros((), dtypes.replay_post_frame)
+        slots = np.zeros(2, dtypes.gamestate_player_dtype())
+        slots["char_id"] = [1, 18]
+        slots["present"] = pre["leaders"]["present"][:2] = post["leaders"]["present"][:2] = 1
+        writer.write_frame(-123, 0, pre, post, slots)
+        raw = writer.finish(slp.END_NO_CONTEST, [0, 1])
+        start = next(i for tag, i, _ in records(raw) if tag == slp.POST_FRAME)
+        with TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.slp", Path(tmp) / "b.slp"
+            a.write_bytes(raw)
+            edited = bytearray(raw)
+            edited[start + 42] ^= 0x80
+            b.write_bytes(edited)
+            self.assertEqual(publish.compare_states(a, b)["visibility_differences"], 1)
+            for offset, label in ((42, "flags 5"), (51, "l_cancel"), (31, "combo_count")):
+                edited = bytearray(raw)
+                edited[start + offset] ^= 1
+                b.write_bytes(edited)
+                with self.assertRaisesRegex(ValueError, f"P1 {label} differs at frame -123"):
+                    publish.compare_states(a, b)
+
 
 @unittest.skipUnless(
     os.environ.get("TAS_CODES") and (Path(os.environ.get("MSL_DATA_DIR", "data")) / "raw/GrBb.dat").is_file(),

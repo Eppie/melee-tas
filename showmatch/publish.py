@@ -169,17 +169,14 @@ def check_inputs(match, tape, replay, *, timer_enabled=True):
 
 
 def compare_states(simulation, native):
-    """Compare positions, resources, items including owners, terrain and result.
-
-    Native subframe animation counters and L-cancel flags are available
-    only from Dolphin. Those are checked by regenerating the native file.
-    """
+    """Compare recorded gameplay and count differences in render visibility."""
     a,b=[peppi_py.read_slippi(str(file)) for file in (simulation,native)]
     if not a.frames.id.equals(b.frames.id):
         raise ValueError("Native replay changed the frame clock")
     # A later change in facing can mask an earlier change in position if
     # we stop at the first unequal column. Compare in frame order on failure.
     differences = []
+    visibility_differences = 0
 
     def same(left, right, label):
         if left.equals(right):
@@ -191,9 +188,28 @@ def compare_states(simulation, native):
         differences.append((sample, label))
 
     def fighter(p,q,label):
-        for key in ("direction","state","character","percent","stocks","jumps",
-                    "shield","hitlag","airborne","hurtbox_state"):
-            same(getattr(p,key),getattr(q,key),f"{label} {key}")
+        nonlocal visibility_differences
+        for key in ("direction", "state", "character", "percent", "stocks", "jumps",
+                    "shield", "hitlag", "airborne", "hurtbox_state", "ground",
+                    "l_cancel", "last_attack_landed", "combo_count", "last_hit_by",
+                    "state_age", "animation_index"):
+            same(getattr(p, key), getattr(q, key), f"{label} {key}")
+        for key in ("knockback_x", "knockback_y", "self_x_air", "self_x_ground", "self_y"):
+            same(getattr(p.velocities, key), getattr(q.velocities, key), f"{label} {key}")
+        for i in range(4):
+            same(p.state_flags[i], q.state_flags[i], f"{label} flags {i + 1}")
+        # Slippi records the preceding render's visibility bit. The replay
+        # omits the pad queue boundaries that determine when rendering runs.
+        delta = np.asarray(p.state_flags[4].fill_null(0)) ^ np.asarray(q.state_flags[4].fill_null(0))
+        visibility_differences += int(np.count_nonzero(delta & 0x80))
+        mismatch = np.flatnonzero(delta & 0x7f)
+        if len(mismatch):
+            differences.append((int(mismatch[0]), f"{label} flags 5"))
+        # The action-specific union is a timer only during hitstun.
+        stun = (np.asarray(p.state_flags[3].fill_null(0)) & 2) != 0
+        mismatch = np.flatnonzero(stun & (np.asarray(p.misc_as) != np.asarray(q.misc_as)))
+        if len(mismatch):
+            differences.append((int(mismatch[0]), f"{label} hitstun"))
         for axis in ("x","y"):
             same(getattr(p.position,axis),getattr(q.position,axis),f"{label} {axis}")
     followers=0
@@ -221,13 +237,14 @@ def compare_states(simulation, native):
         a.end.players!=b.end.players):
         raise ValueError("Dolphin outcome differs from simulated outcome")
     return dict(frames=len(a.frames.id),fighters=len(a.frames.ports),followers=followers,
+                visibility_differences=visibility_differences,
                 item_updates=len(p.id.flatten()),
                 stadium_updates=len(a.frames.stadium_transformation.event.flatten()),
                 result=[int(player.placement) for player in b.end.players] if b.end.players else None)
 
 
 def native(match, rows, out, verify=False, *, timer_enabled=True, no_contest=False):
-    """Use the existing local headless player to collect native state, including L-cancel."""
+    """Use the local headless player to record native playback."""
     return _capture(match, rows, out, verify, timer_enabled, no_contest, clean)
 
 

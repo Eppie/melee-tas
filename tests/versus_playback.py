@@ -98,9 +98,10 @@ def main():
         try:
             stats = compare(match, args.frames, output / str(int(stage)))
         except Exception as error:
-            print(label, "FAIL", type(error).__name__, error, flush=True)
+            print(f"{label} FAIL {type(error).__name__} {error}", flush=True)
             return None
-        print(label, "OK", stats["frames"], "frames", stats["item_updates"], "item updates", flush=True)
+        print(f"{label} OK {stats['frames']} frames {stats['item_updates']} item updates "
+              f"{stats['visibility_differences']} visibility differences", flush=True)
         return stats
 
     selected = (m for m in cases(args.seed, args.stocks) if Stage[m.stage] in stages)
@@ -109,7 +110,8 @@ def main():
     passed = [s for s in results if s is not None]
     print(f"{len(passed)}/{len(results)} passed",
           sum(s["frames"] for s in passed), "frames",
-          sum(s["item_updates"] for s in passed), "item updates")
+          sum(s["item_updates"] for s in passed), "item updates",
+          sum(s["visibility_differences"] for s in passed), "visibility differences")
     return int(len(passed) != len(results))
 
 
