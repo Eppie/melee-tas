@@ -1,0 +1,99 @@
+# Melee TAS
+
+Generate tool-assisted Versus singles matches from controller inputs and save
+Slippi replays. Both players search for attacks, escapes and recoveries. A local
+simulator evaluates both controllers. The camera and Dolphin playback tools
+are optional.
+
+The generator supports all 26 fighters on the six tournament stages and Big
+Blue. The simulator also has [experimental work on the other 22 Versus
+stages](RELEASE.md#versus-stages). Those stages still need testing and
+integration before they can be selected here.
+
+[The simulator fork](https://github.com/Eppie/melee-brute/tree/tas) provides
+the gameplay code, checkpoints and replay hooks. Setup downloads the tested
+revision. See [components and limitations](RELEASE.md) for details.
+
+## Try Slipstream
+
+Fox commits to a back air on frame 457. Three frames later, Falcon’s knee and
+the back air connect together. Falcon techs under the Flyer on 488 and Fox
+loses the first stock on 533. The [example](examples/slipstream/demo.py)
+uses a 21 KiB controller tape so you can reproduce the exchange without a
+search, video, game recording or trained model.
+
+Use Linux x86-64, a case-sensitive filesystem, Git, GNU Make, GCC with OpenMP,
+binutils, clang-20, uv and Python 3.12. Use paths without spaces for the source
+trees. The simulator extracts game data locally from your own NTSC 1.02 disc image.
+
+```sh
+git clone https://github.com/Eppie/melee-tas.git
+cd melee-tas
+export TAS_ISO=/absolute/path/to/your/SSBM.iso
+make setup
+./tas test -v
+./tas demo
+```
+
+The demo checks actions, positions, damage and stocks for both fighters on all
+668 controller frames. The replay also has an initial reset frame.
+
+Run `make test` for a build and four basic checks without a disc image. Setup
+keeps the pinned source and extracted game data in the ignored `simulator/`
+directory. To use an existing compatible simulator checkout, export `TAS_SIM`
+with its absolute path before building. Use `make build` if that checkout
+already has the current extracted data. The build remembers the simulator
+directory under `.local/`.
+
+## Export and generate
+
+Set `TAS_CODES` to a local, uncompressed Slippi 3.18 replay carrying the standard
+frozen Stadium code list, or to the corresponding raw list. The writer reads
+the split list from the replay header, checks its digest and uses only those codes.
+The [reader](replay/codes.py) rejects a different list. Transforming Stadium
+removes its freeze block during export.
+
+```sh
+export TAS_CODES=/absolute/path/to/a/compatible.slp
+./tas demo --out Slipstream.slp
+./tas generate --matchup falcon-fox --stage bigblue --seed 322776 --budget fast
+./tas generate --matchup random --stage random --budget fast
+```
+
+The demo reproduces the selected opening stock. Generating a match with the
+same seed runs a fresh four-stock search. Random stage selection samples the
+six tournament stages. Select Big Blue explicitly with `--stage bigblue`.
+The generator writes the replay, inputs and diagnostics to a new directory
+under `showmatch/runs/`. Use `--out` to select a different directory.
+
+## Optional native playback and film
+
+The default export uses simulator observations. To capture native-only fields
+such as L-cancel flags, use a compatible Slippi playback build with a headless
+executable, `xvfb-run`, and the disc image configured above.
+
+```sh
+export TAS_ISHIIRUKA=/absolute/path/to/built/Ishiiruka
+export TAS_DOLPHIN="$TAS_ISHIIRUKA/build/Binaries/dolphin-emu-nogui"
+./tas demo --verify --out native.slp
+./tas generate --matchup falcon-fox --stage bigblue --budget fast --playback verify
+```
+
+Verification regenerates the native file with resync disabled, checks controller
+inputs and recorded states, then replays with resync both disabled and enabled.
+You can compare an export to an earlier native recording with
+`./tas demo --compare /path/to/Slipstream.slp`.
+
+The Slipstream camera also needs local Ishiiruka CMake objects, software OpenGL,
+FFmpeg, a C++17 compiler and libpng headers. The camera builder links a separate
+executable from those objects. It leaves the emulator checkout alone.
+
+```sh
+make film
+bash examples/slipstream/render.sh preview
+```
+
+The preview renders 1,055 frames and a synchronized stereo mix. Use `full` for
+the eleven-pass 1080p cut and allow about 60 GB for intermediate frames.
+Each run creates a separate directory under `output/`. The shot list and
+sound cues in this example are specific to the opening stock.
