@@ -20,9 +20,11 @@ loses the first stock on 533. The [example](examples/slipstream/demo.py)
 uses a 21 KiB controller tape so you can reproduce the exchange without a
 search, video, game recording or trained model.
 
-Use Linux x86-64, a case-sensitive filesystem, Git, GNU Make, GCC with OpenMP,
-binutils, clang-20, uv and Python 3.12. Use paths without spaces for the source
-trees. The simulator extracts game data locally from your own NTSC 1.02 disc image.
+Use Linux x86-64, a case-sensitive filesystem, Git, GNU Make, binutils, uv and
+Python 3.12. Install `clang-20`, `lld-20` and `llvm-profdata-20` for the simulator
+and GCC with OpenMP for the search engine. Use paths without spaces for the
+source trees. The simulator extracts game data locally from your own NTSC 1.02
+disc image.
 
 ```sh
 git clone https://github.com/Eppie/melee-tas.git
@@ -49,22 +51,25 @@ directory under `.local/`.
 When upgrading from an older pin, move the old `simulator/` directory aside
 and rerun `make setup`. This preserves any local changes in the old checkout.
 
-## Optional faster simulator
+## Simulator builds
 
-After `make setup`, install `lld-20` and `llvm-profdata-20` alongside
-`clang-20`. The first fast build trains a compiler profile using the extracted
-game data and controller inputs for all 29 stages. Later builds reuse the
-profile until the trainer or inputs change.
+`make setup` and `make build` use Clang 20 by default. With game data available,
+the first build trains a compiler profile on controller inputs for all 29
+stages and enables ThinLTO. Later builds reuse the profile until the trainer
+or inputs change. Before extraction, `make test` builds with Clang and skips
+profile training. Running `make setup` afterward enables the optimized build.
+
+For a comparison with GCC, select it for both the build and the launcher.
 
 ```sh
-make fast
-TAS_FAST=1 ./tas test -v
-TAS_FAST=1 ./tas generate --stage stadium --matchup falcon-marth --seed 12 --budget fast
+make TAS_FAST=0 build
+TAS_FAST=0 ./tas test -v
 ```
 
-The launcher selects the matching simulator, search engine and probes together.
-Omit `TAS_FAST=1` to use the standard GNU build. The `--budget` option controls
-the amount of search work independently of the build.
+Each build has its own simulator, search engine and probes. Omit `TAS_FAST`
+to return to Clang. Existing `make fast` and `TAS_FAST=1` commands also use
+Clang. The `--budget` option controls the amount of search work independently
+of the build.
 
 ## Export and generate
 

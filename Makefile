@@ -1,10 +1,19 @@
 export TAS_SIM ?= $(if $(wildcard .local/simulator),$(file <.local/simulator),$(CURDIR)/simulator)
 export TAS_SIM := $(abspath $(TAS_SIM))
+export TAS_FAST ?= 1
 export PY := $(CURDIR)/.venv/bin/python
 JOBS ?= 8
 SIM_URL := https://github.com/Eppie/melee-brute.git
-SIM_REV := f7000f0646b8de9ecc63c06d6dc36d7332febfbd
+SIM_REV := 3947ea2a2256d7fe020ed16f592763f57ec5b243
 .DEFAULT_GOAL := build
+
+ifneq ($(TAS_FAST),1)
+ifneq ($(TAS_FAST),0)
+$(error TAS_FAST must be 1 (Clang) or 0 (GCC))
+endif
+endif
+
+SIM_MAKE = $(MAKE) -C "$(TAS_SIM)" -j$(JOBS)
 
 .PHONY: build fast check-simulator setup test film
 check-simulator:
@@ -34,7 +43,16 @@ build setup: check-simulator
 		test -n "$(TAS_ISO)" || { echo "Set TAS_ISO to the path of your NTSC 1.02 ISO." >&2; exit 1; }; \
 		$(MAKE) -C "$(TAS_SIM)" extract ISO="$(TAS_ISO)"; \
 	fi
-	$(MAKE) -C "$(TAS_SIM)" -j$(JOBS) $(if $(filter 1,$(TAS_FAST)),python-fast,python-release)
+ifeq ($(TAS_FAST),1)
+	@if test -f "$(or $(MSL_DATA_DIR),$(TAS_SIM)/data)/raw/manifest.json"; then \
+		$(SIM_MAKE) python-fast; \
+	else \
+		echo "No game data yet. Building Clang without profile training."; \
+		$(SIM_MAKE) HOST_CC=clang-20 BUILD_ROOT="$(TAS_SIM)/build/melee_core/fast" python-release; \
+	fi
+else
+	$(SIM_MAKE) HOST_CC=gcc BUILD_ROOT="$(TAS_SIM)/build/melee_core/gnu" python-release
+endif
 	$(MAKE) -C showmatch all
 	@mkdir -p .local
 	@printf '%s\n' "$(TAS_SIM)" > .local/simulator

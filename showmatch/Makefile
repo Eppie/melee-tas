@@ -1,10 +1,7 @@
 SIM := $(abspath $(TAS_SIM))
-CORE := $(SIM)/build/melee_core
-OUT :=
-ifeq ($(TAS_FAST),1)
-CORE := $(CORE)/fast
+TAS_FAST ?= 1
+CORE := $(SIM)/build/melee_core/$(if $(filter 1,$(TAS_FAST)),fast,gnu)
 OUT := $(CORE)/melee-tas/
-endif
 LIB := $(CORE)/python-release
 .PHONY: all
 all: $(OUT)engine.so $(OUT)tas-probes.so

@@ -21,10 +21,8 @@ from replay import codes
 class Release(unittest.TestCase):
     def test_launcher_libraries(self):
         core = Path(os.environ["TAS_SIM"]) / "build/melee_core"
-        engine = Path(__file__).resolve().parents[1] / "showmatch"
-        if os.environ.get("TAS_FAST") == "1":
-            core /= "fast"
-            engine = core / "melee-tas"
+        core /= "gnu" if os.environ.get("TAS_FAST") == "0" else "fast"
+        engine = core / "melee-tas"
         library = core / "python-release/libmelee_core.so"
         self.assertEqual(native_library_path(), library.resolve())
         self.assertEqual(Path(lib._name), engine / "engine.so")
