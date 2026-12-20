@@ -7,6 +7,7 @@ import shutil
 import signal
 import struct
 import subprocess
+import sys
 import threading
 import time
 
@@ -90,7 +91,9 @@ class Spectator:
             env.update(TAS_SCREENS=str(screens.path),CAM_TRACE=str(self.folder/"camera.tsv"),
                        MIX_PCM=str(self.folder/"mix.s32"))
         self.driver="system"
-        if screens is not None or not display or not env.get("DISPLAY"):
+        # macOS has no Xvfb; Dolphin runs there without an X display.
+        headless=screens is not None or not display or not env.get("DISPLAY")
+        if headless and sys.platform!="darwin":
             command=["xvfb-run","-a","-s","-screen 0 1024x768x24",*command]
             env["SDL_AUDIODRIVER"]="dummy"
             self.driver=graphics_env(env)

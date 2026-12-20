@@ -26,7 +26,7 @@ check-simulator:
 			git -C "$$tmp" remote add origin "$(SIM_URL)"; \
 			git -C "$$tmp" fetch --quiet --depth=1 --no-tags origin "$(SIM_REV)"; \
 			GIT_LFS_SKIP_SMUDGE=1 git -C "$$tmp" checkout -q --detach "$(SIM_REV)"; \
-			mv -T "$$tmp" "$(TAS_SIM)"; \
+			mv "$$tmp" "$(TAS_SIM)"; \
 		fi; \
 		test "$$(git -C "$(TAS_SIM)" rev-parse HEAD)" = "$(SIM_REV)" || \
 			{ echo "Move the existing simulator directory aside or set TAS_SIM to another checkout." >&2; exit 1; }; \

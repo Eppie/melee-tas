@@ -5,7 +5,10 @@ if [[ -s "$root/.local/simulator" && -z "${TAS_SIM:-}" ]]; then
     read -r TAS_SIM < "$root/.local/simulator"
 fi
 export TAS_SIM=${TAS_SIM:-"$root/simulator"}
-export TAS_SIM="$(realpath -m "$TAS_SIM")"
+# realpath -m is GNU-only; resolve an existing directory, else keep the path.
+case "$TAS_SIM" in /*) ;; *) TAS_SIM="$PWD/$TAS_SIM" ;; esac
+if [[ -d "$TAS_SIM" ]]; then TAS_SIM="$(cd "$TAS_SIM" && pwd -P)"; fi
+export TAS_SIM
 export PYTHONPATH="$root:$root/showmatch:$TAS_SIM"
 export TAS_FAST=${TAS_FAST-1}
 case "$TAS_FAST" in

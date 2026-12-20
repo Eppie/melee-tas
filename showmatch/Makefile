@@ -3,6 +3,11 @@ TAS_FAST ?= 1
 CORE := $(SIM)/build/melee_core/$(if $(filter 1,$(TAS_FAST)),fast,gnu)
 OUT := $(CORE)/melee-tas/
 LIB := $(CORE)/python-release
+ifeq ($(shell uname -s),Darwin)
+PROBE_LINK_FLAGS := -Wl,-dead_strip
+else
+PROBE_LINK_FLAGS := -Wl,--gc-sections -Wl,-z,defs
+endif
 .PHONY: all
 all: $(OUT)engine.so $(OUT)tas-probes.so
 
@@ -22,6 +27,6 @@ $(OUT)tas-probes.so: $(LIB)/libmelee_core.so $(LIB)/compile-flags.stamp
 $(OUT)tas-probes.so: $(PROBE_SRC) $(PROBE_INCLUDE) support.h Makefile
 	@mkdir -p $(@D)
 	clang-20 $$(cut -d '|' -f1 $(filter %compile-flags.stamp,$^)) -std=gnu11 \
-		-ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,-z,defs -fvisibility=hidden \
+		-ffunction-sections -fdata-sections $(PROBE_LINK_FLAGS) -fvisibility=hidden \
 		-ffp-contract=off -O3 -march=native -UMSL_CORE_SHARED -w -fPIC -shared \
 		-o $@.$$$$ $(PROBE_SRC) -lm && mv $@.$$$$ $@
