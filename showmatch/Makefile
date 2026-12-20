@@ -3,6 +3,11 @@ TAS_FAST ?= 1
 CORE := $(SIM)/build/melee_core/$(if $(filter 1,$(TAS_FAST)),fast,gnu)
 OUT := $(CORE)/melee-tas/
 LIB := $(CORE)/python-release
+# The engine needs OpenMP; the probes need the Clang that built the library.
+ifeq ($(origin CC),default)
+CC := $(shell ../tools/find_gcc.sh)
+endif
+CLANG ?= $(shell "$(SIM)/tools/build/llvm_toolchain.sh" clang)
 ifeq ($(shell uname -s),Darwin)
 PROBE_LINK_FLAGS := -Wl,-dead_strip
 else
@@ -26,7 +31,7 @@ PROBE_INCLUDE = $(SIM)/src/api.c $(SIM)/src/runtime/batch.c $(SIM)/src/melee/lb/
 $(OUT)tas-probes.so: $(LIB)/libmelee_core.so $(LIB)/compile-flags.stamp
 $(OUT)tas-probes.so: $(PROBE_SRC) $(PROBE_INCLUDE) support.h Makefile
 	@mkdir -p $(@D)
-	clang-20 $$(cut -d '|' -f1 $(filter %compile-flags.stamp,$^)) -std=gnu11 \
+	"$(CLANG)" $$(cut -d '|' -f1 $(filter %compile-flags.stamp,$^)) -std=gnu11 \
 		-ffunction-sections -fdata-sections $(PROBE_LINK_FLAGS) -fvisibility=hidden \
 		-ffp-contract=off -O3 -march=native -UMSL_CORE_SHARED -w -fPIC -shared \
 		-o $@.$$$$ $(PROBE_SRC) -lm && mv $@.$$$$ $@

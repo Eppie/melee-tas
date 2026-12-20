@@ -4,7 +4,7 @@ export TAS_FAST ?= 1
 export PY := $(CURDIR)/.venv/bin/python
 JOBS ?= 8
 SIM_URL := https://github.com/Eppie/melee-brute.git
-SIM_REV := aec9b9b82caa83b97415e8cde6faee1773dd7e59
+SIM_REV := 07e0ccdeae813b5bb0b6456700f52813a499a41b
 .DEFAULT_GOAL := build
 
 ifneq ($(TAS_FAST),1)
@@ -14,6 +14,11 @@ endif
 endif
 
 SIM_MAKE = $(MAKE) -C "$(TAS_SIM)" -j$(JOBS)
+# Toolchains are found, not pinned: the simulator's script picks the newest
+# Clang with its lld and llvm-profdata, and tools/find_gcc.sh picks a GCC
+# with OpenMP. Set FAST_CLANG or CC to choose one.
+TAS_CLANG = $(or $(FAST_CLANG),$(shell "$(TAS_SIM)/tools/build/llvm_toolchain.sh" clang))
+TAS_GCC = $(if $(filter default,$(origin CC)),$(shell "$(CURDIR)/tools/find_gcc.sh"),$(CC))
 
 .PHONY: build fast check-simulator setup test film
 check-simulator:
@@ -48,12 +53,12 @@ ifeq ($(TAS_FAST),1)
 		$(SIM_MAKE) python-fast; \
 	else \
 		echo "No game data yet. Building Clang without profile training."; \
-		$(SIM_MAKE) HOST_CC=clang-20 BUILD_ROOT="$(TAS_SIM)/build/melee_core/fast" python-release; \
+		$(SIM_MAKE) HOST_CC="$(TAS_CLANG)" BUILD_ROOT="$(TAS_SIM)/build/melee_core/fast" python-release; \
 	fi
 else
-	$(SIM_MAKE) HOST_CC=gcc BUILD_ROOT="$(TAS_SIM)/build/melee_core/gnu" python-release
+	$(SIM_MAKE) HOST_CC="$(TAS_GCC)" BUILD_ROOT="$(TAS_SIM)/build/melee_core/gnu" python-release
 endif
-	$(MAKE) -C showmatch all
+	$(MAKE) -C showmatch all CC="$(TAS_GCC)" CLANG="$(TAS_CLANG)"
 	@mkdir -p .local
 	@printf '%s\n' "$(TAS_SIM)" > .local/simulator
 

@@ -20,11 +20,21 @@ loses the first stock on 533. The [example](examples/slipstream/demo.py)
 uses a 21 KiB controller tape so you can reproduce the exchange without a
 search, video, game recording or trained model.
 
-Use Linux x86-64, a case-sensitive filesystem, Git, GNU Make, binutils, uv and
-Python 3.12. Install `clang-20`, `lld-20` and `llvm-profdata-20` for the simulator
-and GCC with OpenMP for the search engine. Use paths without spaces for the
-source trees. The simulator extracts game data locally from your own NTSC 1.02
-disc image.
+Use Linux x86-64 or macOS on Apple Silicon with Git, GNU Make, uv and
+Python 3.12. The simulator needs Clang with lld and llvm-profdata from the
+same LLVM release, and the search engine needs GCC with OpenMP. Any recent
+versions work; the build finds them on `PATH`.
+
+- **Linux**: install binutils and a Clang, lld and LLVM toolchain, such as
+  Ubuntu's `clang-20`, `lld-20` and `llvm-20`, plus GCC. Use a case-sensitive
+  filesystem.
+- **macOS**: install the Xcode command line tools, then
+  `brew install llvm lld gcc uv`. Game data extraction runs the PowerPC
+  compiler in a Linux container, so it also needs a running Docker engine
+  such as [Colima](https://github.com/abiosoft/colima).
+
+Use paths without spaces for the source trees. The simulator extracts game
+data locally from your own NTSC 1.02 disc image.
 
 ```sh
 git clone https://github.com/Eppie/melee-tas.git
@@ -53,7 +63,9 @@ and rerun `make setup`. This preserves any local changes in the old checkout.
 
 ## Simulator builds
 
-`make setup` and `make build` use Clang 20 by default. With game data available,
+`make setup` and `make build` use Clang by default: the newest one on `PATH`,
+or Homebrew's `llvm` on macOS. Set `FAST_CLANG` to pick another, and `CC` to
+pick the GCC for the search engine. With game data available,
 the first build trains a compiler profile on controller inputs for all 29
 stages and enables ThinLTO. Later builds reuse the profile until the trainer
 or inputs change. Before extraction, `make test` builds with Clang and skips
@@ -114,7 +126,7 @@ directly from the simulator.
 - `--playback verify` also checks playback with resync off and on.
 
 Headless playback requires a compatible Slippi playback build, `xvfb-run`
-and the configured disc image.
+on Linux, and the configured disc image.
 
 ```sh
 export TAS_ISHIIRUKA=/absolute/path/to/built/Ishiiruka
@@ -145,7 +157,8 @@ every saved native post-frame byte with the recording. It exits with an
 error if any comparison fails. See the
 [coverage and limitations](RELEASE.md#versus-stages).
 
-The Slipstream camera also needs local Ishiiruka CMake objects, software OpenGL,
+The Slipstream camera and the live viewer run on Linux only. They also need
+local Ishiiruka CMake objects for its `dolphin-nogui` target, software OpenGL,
 FFmpeg, a C++17 compiler and libpng headers. The camera builder links a separate
 executable from those objects. It leaves the emulator checkout alone.
 
