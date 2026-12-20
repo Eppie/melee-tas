@@ -4,7 +4,7 @@ export TAS_FAST ?= 1
 export PY := $(CURDIR)/.venv/bin/python
 JOBS ?= 8
 SIM_URL := https://github.com/Eppie/melee-brute.git
-SIM_REV := 3947ea2a2256d7fe020ed16f592763f57ec5b243
+SIM_REV := aec9b9b82caa83b97415e8cde6faee1773dd7e59
 .DEFAULT_GOAL := build
 
 ifneq ($(TAS_FAST),1)
